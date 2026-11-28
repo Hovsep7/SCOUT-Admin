@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Homenetmen Jerusalem | Merch</title>
 <link rel="icon" href="../favicon-32.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Noto+Sans+Armenian:wdth,wght@62.5..100,400..800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: the order table at a scout event — quick, clear, hard to get wrong.
    IDEA: a printer's proof sheet: each design shown as it will print, then ticked off by size and colour.
@@ -14,7 +14,7 @@
    LAYOUT: tabs on top; design grid → design page with the choices in one column; orders and summary as clean tables. */
 :root,:root[data-theme]{color-scheme:light;--bg:#dcdbe1;--card:#ffffff;--ink:#141826;--mute:#5b6072;--panel:#efeef2;--line:#d3d2da;--red:#d22630;--navy:#17224a;--blue:#2f6db5;--gold:#e9952b}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,'Noto Sans Armenian',system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(16px,3.5vw,40px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
 h1,h2{font-stretch:72%;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,5.5vw,48px)}h2{font-size:clamp(28px,4vw,40px)}
@@ -92,7 +92,7 @@ tr.sub td{font-weight:700;background:var(--panel)}
 .hero .mark{position:absolute;right:-20px;top:-30px;height:clamp(200px,28vw,300px);opacity:.08;pointer-events:none}
 .titlerow{display:flex;align-items:center;gap:14px}
 .titlerow .logo{height:clamp(56px,8vw,78px);width:auto;flex:none}
-.hero h1{color:#fff;letter-spacing:.2px}.hero h1 span{color:var(--gold);font-weight:600}
+.hero h1{color:#fff;letter-spacing:.2px}
 .hero nav{border-bottom:0;margin-top:22px;padding-bottom:6px}
 .hero nav button{color:rgba(255,255,255,.66);border-bottom-width:4px}
 .hero nav button[aria-current=true]{color:#fff;border-color:var(--gold)}
@@ -133,22 +133,29 @@ input[type=text],input[type=search]{background:var(--card)}
 .sw button::after{content:'';position:absolute;inset:-10px}
 .sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--navy)}
 @media(prefers-reduced-motion:reduce){.tile.mock img.nx{transition:none}}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-6px 0 10px}.toprow .home{margin:0}
+.lang{display:inline-flex;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:none;color:rgba(255,255,255,.75);font-weight:700;font-size:13px;min-height:34px;padding:0 12px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.lang.gl{border-color:var(--line);margin:0 auto 14px}.lang.gl button{color:var(--mute)}.lang.gl button[aria-pressed=true]{background:var(--navy);color:#fff}
+.hero h1 .acc{color:var(--gold);font-weight:600}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div id="gate" class="gate" hidden><div class="gatewrap"><img src="logo.svg" alt="Homenetmen" class="gatelogo"><form id="gateForm" class="gatecard" autocomplete="off">
-  <h2>Merch orders</h2>
-  <p class="note">Enter the password to continue</p>
-  <input type="password" id="gatePass" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Password" aria-label="Password">
-  <p class="gateerr" id="gateErr" hidden>Wrong password. Try again.</p>
-  <button class="btn" type="submit">Enter</button>
-  <a class="gatehome" href="../">‹ Home</a>
+  <div class="lang gl"><button data-lang="hy">ՀԱՅ</button><button data-lang="en">EN</button></div>
+  <h2 data-t="gateTitle">Merch orders</h2>
+  <p class="note" data-t="gateSub">Enter the password to continue</p>
+  <input type="password" id="gatePass" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Password" aria-label="Password" data-tp="password">
+  <p class="gateerr" id="gateErr" hidden data-t="gateErr">Wrong password. Try again.</p>
+  <button class="btn" type="submit" data-t="enter">Enter</button>
+  <a class="gatehome" href="../" data-t="home">‹ Home</a>
 </form></div></div>
 <header class="band hero"><div class="wrap">
-    <a class="home" href="../">‹ Home</a>
-  <div class="titlerow"><img class="logo" src="logo.svg" alt="Homenetmen"><h1>Homenetmen Jerusalem <span>| Merch</span></h1></div>
-  <nav id="nav"><button data-v="designs" aria-current="true">Designs</button><button data-v="orders" aria-current="false">Orders <span id="ncount"></span></button><button data-v="summary" aria-current="false">Summary &amp; print</button></nav>
+    <div class="toprow"><a class="home" href="../" data-t="home">‹ Home</a><div class="lang"><button data-lang="hy">ՀԱՅ</button><button data-lang="en">EN</button></div></div>
+  <div class="titlerow"><img class="logo" src="logo.svg" alt="Homenetmen"><h1><span data-t="org">Homenetmen Jerusalem</span> <span class="acc">| <span data-t="merch">Merch</span></span></h1></div>
+  <nav id="nav"><button data-v="designs" aria-current="true" data-t="designs">Designs</button><button data-v="orders" aria-current="false"><span data-t="orders">Orders</span> <span id="ncount"></span></button><button data-v="summary" aria-current="false" data-t="summary">Summary &amp; print</button></nav>
   <p class="note" id="access" hidden></p>
 </div></header>
 
@@ -158,39 +165,39 @@ input[type=text],input[type=search]{background:var(--card)}
   </section>
 
   <section id="v-detail" hidden>
-    <button class="back" id="back">← All designs</button>
+    <button class="back" id="back" data-t="allDesigns">← All designs</button>
     <div class="detail">
       <div class="preview" id="preview"></div>
       <div>
         <h2 id="dname" style="margin-bottom:18px"></h2>
-        <div class="field"><label class="lab" for="name">Name</label>
-          <div class="namerow"><input type="text" id="name" maxlength="80" autocomplete="off" placeholder="Full name"></div></div>
-        <div class="field"><span class="lab">Item</span><div class="seg" id="items"></div></div>
-        <div class="field" id="fver"><span class="lab">Version</span><div class="seg" id="vers"></div></div>
-        <div class="field" id="fplace"><span class="lab">Print placement</span><div class="seg" id="places"></div></div>
-        <div class="field"><span class="lab">Colour</span><div class="seg" id="colours"></div></div>
-        <div class="field"><span class="lab">Size</span><div class="seg sizes" id="sizes"></div></div>
-        <div class="field"><span class="lab">Quantity</span>
-          <div class="row"><div class="qty"><button id="qm" aria-label="One less">−</button><output id="qv">1</output><button id="qp" aria-label="One more">+</button></div>
-          <button class="btn" id="add">Add to order</button></div></div>
+        <div class="field"><label class="lab" for="name" data-t="name">Name</label>
+          <div class="namerow"><input type="text" id="name" maxlength="80" autocomplete="off" placeholder="Full name" data-tp="fullName" list="names"><datalist id="names"></datalist></div></div>
+        <div class="field"><span class="lab" data-t="item">Item</span><div class="seg" id="items"></div></div>
+        <div class="field" id="fver"><span class="lab" data-t="version">Version</span><div class="seg" id="vers"></div></div>
+        <div class="field" id="fplace"><span class="lab" data-t="placement">Print placement</span><div class="seg" id="places"></div></div>
+        <div class="field"><span class="lab" data-t="colour">Colour</span><div class="seg" id="colours"></div></div>
+        <div class="field"><span class="lab" data-t="size">Size</span><div class="seg sizes" id="sizes"></div></div>
+        <div class="field"><span class="lab" data-t="qty">Quantity</span>
+          <div class="row"><div class="qty"><button id="qm" aria-label="One less" data-ta="less">−</button><output id="qv">1</output><button id="qp" aria-label="One more" data-ta="more">+</button></div>
+          <button class="btn" id="add" data-t="add">Add to order</button></div></div>
         <div id="addst" role="status"></div>
       </div>
     </div>
   </section>
 
   <section id="v-orders" hidden>
-    <div class="row" style="margin-bottom:14px"><input type="search" id="q" placeholder="Search by name" style="max-width:360px" aria-label="Search by name"></div>
+    <div class="row" style="margin-bottom:14px"><input type="search" id="q" placeholder="Search by name" style="max-width:360px" aria-label="Search by name" data-tp="search"></div>
     <div id="people"></div>
   </section>
 
   <section id="v-summary" hidden>
-    <div class="row" style="margin-bottom:10px"><button class="btn" id="zip">Download print pack (.zip)</button><button class="btn ghost" id="copysum">Copy summary</button></div>
+    <div class="row" style="margin-bottom:10px"><button class="btn" id="zip" data-t="zip">Download print pack (.zip)</button><button class="btn ghost" id="copysum" data-t="copySum">Copy summary</button></div>
     <p class="note" id="zipnote" role="status"></p>
     <div class="scroll"><table class="stack" id="sumtab"></table></div>
   </section>
   <p class="note" id="dbnote"></p>
 </div></main>
-<div id="zoom" hidden role="dialog" aria-modal="true" aria-label="Zoomed design"><div class="zbar"><span id="zlab"></span><button id="zclose">Close</button></div><div id="zarea"><img id="zimg" alt=""></div></div>
+<div id="zoom" hidden role="dialog" aria-modal="true" aria-label="Zoomed design"><div class="zbar"><span id="zlab"></span><button id="zclose" data-t="close">Close</button></div><div id="zarea"><img id="zimg" alt=""></div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
@@ -227,6 +234,33 @@ const CFG={
 /* ============================================================================ */
 
 const $=id=>document.getElementById(id);
+/* ---- language: Armenian by default, shared with Scout Admin's setting ---- */
+const STR={en:{org:'Homenetmen Jerusalem',merch:'Merch',home:'‹ Home',designs:'Designs',orders:'Orders',summary:'Summary & print',allDesigns:'← All designs',
+  name:'Name',fullName:'Full name',item:'Item',version:'Version',placement:'Print placement',colour:'Colour',size:'Size',qty:'Quantity',less:'One less',more:'One more',add:'Add to order',
+  search:'Search by name',zip:'Download print pack (.zip)',copySum:'Copy summary',close:'Close',tapZoom:'Tap to zoom',
+  gateTitle:'Merch orders',gateSub:'Enter the password to continue',password:'Password',gateErr:'Wrong password. Try again.',enter:'Enter',
+  hoodie:'Hoodie',jacket:'Jacket',white:'White',grey:'Grey',navy:'Navy blue',black:'Black',red:'Red',Front:'Front',Back:'Back',Print:'Print',design:'Design',
+  addedFor:'Added for',undo:'Undo',removed:'Removed.',nameFirst:'Write the person’s name first.',cantSave:'Orders can’t be saved right now.',couldNotSave:'Could not save. Try again.',
+  del:'Delete',tapAgain:'Tap again',failed:'Failed',pcs:'pcs',noMatch:'No one matches that name.',noOrders:'No orders yet. Open a design to add the first one.',noOrdersShort:'No orders yet.',
+  copied:'Summary copied.',copyBlocked:'Copy was blocked.',building:'Building the print pack…',saved:'Print pack saved: {n} print files.',missing:'{m} missing (see MISSING_FILES.txt).',
+  zipFail:'Could not build the print pack. Try again.',connErr:'Can’t connect to the order database. Check the internet connection and reload.',
+  dbSlow:'Orders can’t be reached yet. They will appear when the connection returns.',dbFail:'Orders could not be loaded.'},hy:{org:'Հ.Մ.Ը.Մ. Երուսաղէմ',merch:'Ապրանքներ',home:'‹ Գլխաւոր',designs:'Տիպարներ',orders:'Ապսպրանքներ',summary:'Ամփոփում եւ տպագրութիւն',allDesigns:'← Բոլոր տիպարները',
+  name:'Անուն',fullName:'Անուն մականուն',item:'Տեսակ',version:'Տարբերակ',placement:'Տպագրութեան տեղը',colour:'Գոյն',size:'Չափ',qty:'Քանակ',less:'Մէկ պակաս',more:'Մէկ աւելի',add:'Աւելցնել ապսպրանքին',
+  search:'Փնտռել անունով',zip:'Ներբեռնել տպագրութեան նիշքերը (.zip)',copySum:'Պատճէնել ամփոփումը',close:'Փակել',tapZoom:'Հպէ՝ մեծցնելու համար',
+  gateTitle:'Ապրանքներու ապսպրանքներ',gateSub:'Մուտքագրէ գաղտնաբառը շարունակելու համար',password:'Գաղտնաբառ…',gateErr:'Սխալ գաղտնաբառ։ Փորձէ դարձեալ։',enter:'Մուտք',
+  hoodie:'Հուտի',jacket:'Բաճկոն',white:'Ճերմակ',grey:'Մոխրագոյն',navy:'Մուգ կապոյտ',black:'Սեւ',red:'Կարմիր',Front:'Առջեւ',Back:'Ետեւ',Print:'Տպագրութիւն',design:'Տիպար',
+  addedFor:'Աւելցուեցաւ՝',undo:'Ետ առնել',removed:'Ջնջուեցաւ։',nameFirst:'Նախ գրէ անձին անունը։',cantSave:'Ապսպրանքները այժմ չեն կրնար պահուիլ։',couldNotSave:'Չյաջողեցաւ պահել։ Փորձէ դարձեալ։',
+  del:'Ջնջել',tapAgain:'Կրկին հպէ',failed:'Ձախողեցաւ',pcs:'հատ',noMatch:'Ոչ մէկ անուն կը համապատասխանէ։',noOrders:'Դեռ ապսպրանք չկայ։ Բաց տիպար մը՝ առաջինը աւելցնելու համար։',noOrdersShort:'Դեռ ապսպրանք չկայ։',
+  copied:'Ամփոփումը պատճէնուեցաւ։',copyBlocked:'Պատճէնումը արգիլուեցաւ։',building:'Տպագրութեան նիշքերը կը պատրաստուին…',saved:'Պատրաստ է՝ {n} տպագրութեան նիշք։',missing:'{m} նիշք կը պակսի (տե՛ս MISSING_FILES.txt)։',
+  zipFail:'Չյաջողեցաւ պատրաստել։ Փորձէ դարձեալ։',connErr:'Կապ չկայ տուեալներու շտեմարանին հետ։ Ստուգէ համացանցը եւ վերբեռնէ էջը։',
+  dbSlow:'Ապսպրանքները դեռ չեն բեռնուած։ Պիտի երեւին երբ կապը վերադառնայ։',dbFail:'Ապսպրանքները չբեռնուեցան։'}};
+let LANG='hy';try{LANG=localStorage.getItem('araratian_lang')||'hy'}catch(e){}if(!STR[LANG])LANG='hy';
+const T=k=>STR[LANG][k]??STR.en[k]??k;
+const applyLang=()=>{document.documentElement.lang=LANG;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(e=>{e.placeholder=T(e.dataset.tp);e.setAttribute('aria-label',T(e.dataset.tp))});
+  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',T(e.dataset.ta)));
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG))};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const D=id=>CFG.designs.find(d=>d.id===id),I=id=>CFG.items.find(i=>i.id===id),C=id=>CFG.colours.find(c=>c.id===id);
 const V=(d,v)=>d.versions?.find(x=>x.id===v),P=(d,p)=>d.places?.find(x=>x.id===p);
@@ -280,7 +314,7 @@ function open(id){
   $('addst').innerHTML='';lastPk='';lastBase='';renderDetail();show('detail');window.scrollTo({top:0});
 }
 $('back').onclick=()=>show('designs');
-$('preview').addEventListener('click',e=>{const a=e.target.closest('[data-step]');if(a){step(+a.dataset.step);return}const b=e.target.closest('.zbtn');if(!b)return;$('zimg').src=b.dataset.z;$('zimg').alt=b.dataset.l;$('zlab').textContent='Tap to zoom';$('zarea').classList.remove('big');$('zoom').hidden=false;$('zclose').focus()});
+$('preview').addEventListener('click',e=>{const a=e.target.closest('[data-step]');if(a){step(+a.dataset.step);return}const b=e.target.closest('.zbtn');if(!b)return;$('zimg').src=b.dataset.z;$('zimg').alt=b.dataset.l;$('zlab').textContent=T('tapZoom');$('zarea').classList.remove('big');$('zoom').hidden=false;$('zclose').focus()});
 const zclose=()=>{$('zoom').hidden=true;$('zimg').removeAttribute('src')};
 $('zclose').onclick=zclose;
 $('zarea').onclick=e=>{if(e.target.id==='zimg')$('zarea').classList.toggle('big');else zclose()};
@@ -300,16 +334,16 @@ function renderDetail(){
     const zoomOf=i=>img(d,sel.version,i);
     let ms=mocks(d,sel.item,sel.colour).map(src=>({src,z:src,lab:'',mock:1}));
     const sl=[...ms,
-      ...(d.places?[{src:img(d,sel.version,0),z:zoomOf(0),lab:'Design · '+P(d,sel.place).name}]:d.sides.map((s,i)=>({src:img(d,sel.version,i),z:zoomOf(i),lab:'Design · '+s[0]})))];
+      ...(d.places?[{src:img(d,sel.version,0),z:zoomOf(0),lab:T('design')+' · '+T(P(d,sel.place).name)}]:d.sides.map((s,i)=>({src:img(d,sel.version,i),z:zoomOf(i),lab:T('design')+' · '+T(s[0])})))];
     $('preview').innerHTML=`<div class="track" id="track" tabindex="0" aria-label="Images, swipe for more">${sl.map(x=>`<figure class="slide"><button class="zbtn" data-z="${esc(x.z)}" data-l="${esc(x.lab||d.name)}" aria-label="Zoom in"><span class="tile${x.mock?' mock':''}"><img src="${esc(x.src)}" alt="${esc(x.lab||d.name)}"></span></button>${x.lab?`<figcaption>${esc(x.lab)}</figcaption>`:''}</figure>`).join('')}</div>`+
       (sl.length>1?`<div class="cbar"><button class="arr" data-step="-1" aria-label="Previous image">‹</button><div class="dots" id="dots">${sl.map((_,i)=>`<span class="${i?'':'on'}"></span>`).join('')}</div><button class="arr" data-step="1" aria-label="Next image">›</button></div>`:'');
     const tr=$('track');tr.onscroll=()=>{const k=Math.round(tr.scrollLeft/tr.clientWidth);[...($('dots')?.children||[])].forEach((e,i)=>e.classList.toggle('on',i===k))};
     tr.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}};
   }
-  $('items').innerHTML=segs(CFG.items.filter(i=>d.items.includes(i.id)),'item',i=>i.name);
+  $('items').innerHTML=segs(CFG.items.filter(i=>d.items.includes(i.id)),'item',i=>T(i.id));
   $('fver').hidden=!d.versions;if(d.versions)$('vers').innerHTML=segs(d.versions,'version',v=>v.name);
-  $('fplace').hidden=!d.places;if(d.places)$('places').innerHTML=segs(d.places,'place',p=>p.name,p=>!p.items.includes(sel.item));
-  $('colours').innerHTML=segs(CFG.colours,'colour',c=>c.name,()=>false,c=>`<span class="dot" style="background:${c.hex}"></span>`);
+  $('fplace').hidden=!d.places;if(d.places)$('places').innerHTML=segs(d.places,'place',p=>T(p.name),p=>!p.items.includes(sel.item));
+  $('colours').innerHTML=segs(CFG.colours,'colour',c=>T(c.id),()=>false,c=>`<span class="dot" style="background:${c.hex}"></span>`);
   $('sizes').innerHTML=segs(CFG.sizes,'size',s=>s);
   $('qv').textContent=sel.qty;$('add').disabled=!canWrite;
 }
@@ -321,7 +355,7 @@ $('name').oninput=()=>store.set('name',$('name').value);
 /* ---- describing a line ---- */
 const placeText=l=>{const d=D(l.design);return d.places?P(d,l.place).print:d.sides.map(s=>`${s[0]}: ${s[1]}`).join(' + ')};
 const designText=l=>{const d=D(l.design),v=V(d,l.version);return d.name+(v?` (${v.name})`:'')};
-const lineText=l=>`${I(l.item).name} · ${designText(l)}${l.place?' · '+P(D(l.design),l.place).name:''} · ${C(l.colour).name} · ${l.size} × ${l.qty}`;
+const lineText=l=>`${T(l.item)} · ${designText(l)}${l.place?' · '+T(P(D(l.design),l.place).name):''} · ${T(l.colour)} · ${l.size} × ${l.qty}`;
 function valid(o){
   const d=D(o?.design);if(!d||!d.items.includes(o.item)||!C(o.colour)||!CFG.sizes.includes(o.size))return null;
   if(d.versions&&!V(d,o.version))return null;if(d.places&&!(P(d,o.place)?.items.includes(o.item)))return null;
@@ -332,29 +366,29 @@ function valid(o){
 /* ---- add ---- */
 $('add').onclick=async()=>{
   const name=$('name').value.trim(),st=$('addst');
-  if(!name){st.innerHTML='<div class="status err">Write the person’s name first.</div>';$('name').focus();return}
-  if(!db){st.innerHTML='<div class="status err">Orders can’t be saved in this view.</div>';return}
+  if(!name){st.innerHTML=`<div class="status err">${esc(T('nameFirst'))}</div>`;$('name').focus();return}
+  if(!db){st.innerHTML=`<div class="status err">${esc(T('cantSave'))}</div>`;return}
   const o=valid({...sel,name,at:Date.now()});if(!o)return;
   const ref=db.collection('merchOrders').doc();$('add').disabled=true;
-  try{await ref.set(o);lastAdded=ref.id;st.innerHTML=`<div class="status ok">Added for <b>${esc(name)}</b>: ${esc(lineText(o))}. <button class="linkbtn" id="undo">Undo</button></div>`;sel.qty=1;$('qv').textContent=1;$('name').value='';store.set('name','')}
-  catch(e){st.innerHTML=`<div class="status err">Could not save (${esc(e.code||'error')}). Try again.</div>`}
+  try{await ref.set(o);lastAdded=ref.id;st.innerHTML=`<div class="status ok">${esc(T('addedFor'))} <b>${esc(name)}</b>: ${esc(lineText(o))}. <button class="linkbtn" id="undo">${esc(T('undo'))}</button></div>`;sel.qty=1;$('qv').textContent=1;$('name').value='';store.set('name','')}
+  catch(e){st.innerHTML=`<div class="status err">${esc(T('couldNotSave'))} (${esc(e.code||'error')})</div>`}
   finally{$('add').disabled=!canWrite}
 };
-$('addst').addEventListener('click',async e=>{if(e.target.id!=='undo'||!lastAdded)return;try{await db.doc('merchOrders/'+lastAdded).delete();lastAdded=null;$('addst').innerHTML='<div class="status">Removed.</div>'}catch(err){}});
+$('addst').addEventListener('click',async e=>{if(e.target.id!=='undo'||!lastAdded)return;try{await db.doc('merchOrders/'+lastAdded).delete();lastAdded=null;$('addst').innerHTML=`<div class="status">${esc(T('removed'))}</div>`}catch(err){}});
 
 /* ---- orders by person ---- */
 function renderOrders(){
   const q=$('q').value.trim().toLowerCase(),by=new Map();
   for(const o of orders){const k=o.name.toLowerCase();if(q&&!k.includes(q))continue;if(!by.has(k))by.set(k,{name:o.name,lines:[]});by.get(k).lines.push(o)}
   const ps=[...by.values()].sort((a,b)=>a.name.localeCompare(b.name));
-  $('people').innerHTML=ps.length?ps.map(p=>`<div class="person"><h3>${esc(p.name)}<span>${p.lines.reduce((a,l)=>a+l.qty,0)} pcs</span></h3>${p.lines.map(l=>`<div class="pl"><span class="dot" style="background:${C(l.colour).hex}"></span><span class="t">${esc(lineText(l))}</span>${canWrite?`<button class="btn ghost sm" data-del="${esc(l.id)}">Delete</button>`:''}</div>`).join('')}</div>`).join('')
-    :`<p class="note">${orders.length?'No one matches that name.':'No orders yet. Open a design to add the first one.'}</p>`;
+  $('people').innerHTML=ps.length?ps.map(p=>`<div class="person"><h3>${esc(p.name)}<span>${p.lines.reduce((a,l)=>a+l.qty,0)} ${esc(T('pcs'))}</span></h3>${p.lines.map(l=>`<div class="pl"><span class="dot" style="background:${C(l.colour).hex}"></span><span class="t">${esc(lineText(l))}</span>${canWrite?`<button class="btn ghost sm" data-del="${esc(l.id)}">${esc(T('del'))}</button>`:''}</div>`).join('')}</div>`).join('')
+    :`<p class="note">${esc(orders.length?T('noMatch'):T('noOrders'))}</p>`;
 }
 $('q').oninput=renderOrders;
 $('people').addEventListener('click',async e=>{
   const b=e.target.closest('[data-del]');if(!b||!db)return;
-  if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='Delete'}},3500);return}
-  b.disabled=true;try{await db.doc('merchOrders/'+b.dataset.del).delete()}catch(err){b.disabled=false;b.textContent='Failed'}
+  if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent=T('tapAgain');setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent=T('del')}},3500);return}
+  b.disabled=true;try{await db.doc('merchOrders/'+b.dataset.del).delete()}catch(err){b.disabled=false;b.textContent=T('failed')}
 });
 
 /* ---- summary ---- */
@@ -373,13 +407,13 @@ function renderSummary(){
   let rows='',last='';
   for(const g of G){const k=[g.item,g.design,g.version,g.place,g.colour].join('|');
     if(k!==last){last=k;const s=G.filter(x=>[x.item,x.design,x.version,x.place,x.colour].join('|')===k).reduce((a,x)=>a+x.qty,0);
-      rows+=`<tr class="sub"><td>${esc(I(g.item).name)}</td><td>${esc(designText(g))}${g.place?' · '+esc(P(D(g.design),g.place).name):''}</td><td>${esc(C(g.colour).name)}</td><td></td><td class="n">${s}</td></tr>`}
+      rows+=`<tr class="sub"><td>${esc(T(g.item))}</td><td>${esc(designText(g))}${g.place?' · '+esc(T(P(D(g.design),g.place).name)):''}</td><td>${esc(T(g.colour))}</td><td></td><td class="n">${s}</td></tr>`}
     rows+=`<tr><td></td><td></td><td></td><td>${g.size}</td><td class="n">${g.qty}</td></tr>`}
-  $('sumtab').innerHTML=`<thead><tr><th>Item</th><th>Design</th><th>Colour</th><th>Size</th><th class="n">Qty</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="note">No orders yet.</td></tr>'}</tbody>`;
+  $('sumtab').innerHTML=`<thead><tr><th>${esc(T('item'))}</th><th>${esc(T('design'))}</th><th>${esc(T('colour'))}</th><th>${esc(T('size'))}</th><th class="n">${esc(T('qty'))}</th></tr></thead><tbody>${rows||`<tr><td colspan="5" class="note">${esc(T('noOrdersShort'))}</td></tr>`}</tbody>`;
   $('zip').disabled=$('copysum').disabled=!G.length;
 }
 const summaryText=()=>{const G=groups();return 'Homenetmen Jerusalem – print order\n\n'+G.map(g=>`${I(g.item).name} | ${designText(g)} | ${placeText(g)} | ${C(g.colour).name} | ${g.size} | ${g.qty}`).join('\n')+`\n\nTotal: ${G.reduce((a,g)=>a+g.qty,0)} pieces`};
-$('copysum').onclick=async()=>{try{await navigator.clipboard.writeText(summaryText());$('zipnote').textContent='Summary copied.'}catch(e){$('zipnote').textContent='Copy was blocked in this view.'}};
+$('copysum').onclick=async()=>{try{await navigator.clipboard.writeText(summaryText());$('zipnote').textContent=T('copied')}catch(e){$('zipnote').textContent=T('copyBlocked')}};
 
 const loadJs=src=>new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
 const csv=rows=>'﻿'+rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
@@ -402,7 +436,7 @@ function summaryPdf(G,date){
   d.text(`All pieces: ${total}`,12,y);return d.output('blob');
 }
 $('zip').onclick=async()=>{
-  const btn=$('zip'),note=$('zipnote');btn.disabled=true;note.textContent='Building the print pack…';
+  const btn=$('zip'),note=$('zipnote');btn.disabled=true;note.textContent=T('building');
   try{
     await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
     const G=groups(),date=new Date().toISOString().slice(0,10),root=`Homenetmen_Print_Pack_${date}/`,zip=new window.JSZip(),cache={},missing=[];
@@ -414,12 +448,15 @@ $('zip').onclick=async()=>{
     if(missing.length)zip.file(root+'MISSING_FILES.txt','These print files were not found:\n'+missing.join('\n'));
     const blob=await zip.generateAsync({type:'blob'}),url=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=url;a.download=`Homenetmen_Print_Pack_${date}.zip`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
-    note.textContent=`Print pack saved: ${G.length} print file${G.length===1?'':'s'}${missing.length?`, ${missing.length} missing (see MISSING_FILES.txt)`:''}.`;
-  }catch(e){note.textContent=e&&e.code==='declined'?'Download cancelled.':'Could not build the print pack. Try again.'}
+    note.textContent=T('saved').replace('{n}',G.length)+(missing.length?' '+T('missing').replace('{m}',missing.length):'');
+  }catch(e){note.textContent=T('zipFail')}
   finally{btn.disabled=!orders.length}
 };
 
 /* ---- connect ---- */
+applyLang();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;LANG=b.dataset.lang;try{localStorage.setItem('araratian_lang',LANG)}catch(err){}
+  applyLang();if(!$('v-detail').hidden){lastPk='';lastBase='';renderDetail()}if(!$('v-orders').hidden)renderOrders();if(!$('v-summary').hidden)renderSummary()});
 show('designs');
 const connect=async()=>{
   try{
@@ -427,15 +464,16 @@ const connect=async()=>{
     if(!firebase.apps.length)firebase.initializeApp(window.FIREBASE_CONFIG);
     await firebase.auth().signInAnonymously();
     db=firebase.firestore();canWrite=true;
-  }catch(e){$('access').hidden=false;$('access').textContent='Can’t connect to the order database. Check the internet connection and reload.';return}
+  }catch(e){$('access').hidden=false;$('access').textContent=T('connErr');return}
   if(cur)renderDetail();
-  const t=setTimeout(()=>{$('dbnote').textContent='Orders can’t be reached yet. They will appear when the connection returns.'},10000);
+  const t=setTimeout(()=>{$('dbnote').textContent=T('dbSlow')},10000);
   db.collection('merchOrders').orderBy('at','asc').onSnapshot(s=>{
     if(!s.metadata.fromCache){clearTimeout(t);$('dbnote').textContent=''}
     orders=s.docs.map(x=>{const o=valid(x.data());return o&&{...o,id:x.id}}).filter(Boolean);
+    $('names').innerHTML=[...new Map(orders.map(o=>[o.name.toLowerCase(),o.name])).values()].sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(n)}"></option>`).join('');
     $('ncount').textContent=orders.length?`(${orders.reduce((a,o)=>a+o.qty,0)})`:'';
     if(!$('v-orders').hidden)renderOrders();if(!$('v-summary').hidden)renderSummary();
-  },e=>{clearTimeout(t);$('dbnote').textContent='Orders could not be loaded ('+e.code+').'});
+  },e=>{clearTimeout(t);$('dbnote').textContent=T('dbFail')+' ('+e.code+')'});
 };
 /* Password screen: a speed bump like Scout Admin's, not real security (the database rules are the real access control). */
 const GATE_PASSPHRASE='Mesrob';
