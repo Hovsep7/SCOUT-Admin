@@ -172,6 +172,9 @@ input[type=text],input[type=search]{background:var(--card)}
 @media(max-width:600px){.pl{grid-template-columns:84px minmax(0,1fr);align-items:start}.pl .acts{grid-column:2;justify-content:flex-start}}
 .br{grid-template-columns:minmax(0,11em) minmax(0,1fr) 2.4em}.bl{white-space:normal;line-height:1.2;overflow:visible;padding:3px 0}
 @media(min-width:761px){.detail{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
+.price{display:inline-flex;flex-direction:column;justify-content:center;min-width:5.5em;line-height:1.1}
+.price .pv{font-stretch:72%;font-weight:800;font-size:30px;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums}
+.price .pd{color:var(--mute);font-size:13px;margin-top:2px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -212,6 +215,7 @@ input[type=text],input[type=search]{background:var(--card)}
         <div class="field"><label class="lab" for="note"><span data-t="note">Note</span> <small class="opt" data-t="optional">(optional)</small></label><input type="text" id="note" maxlength="200" autocomplete="off"></div>
         <div class="field"><span class="lab" data-t="qty">Quantity</span>
           <div class="row"><div class="qty"><button id="qm" aria-label="One less" data-ta="less">−</button><output id="qv">1</output><button id="qp" aria-label="One more" data-ta="more">+</button></div>
+          <span class="price" id="price" aria-live="polite"></span>
           <button class="btn" id="add" data-t="add">Add to order</button></div></div>
         <div id="addst" role="status"></div>
       </div>
@@ -246,7 +250,7 @@ input[type=text],input[type=search]{background:var(--card)}
 const CFG={
   sizes:['S','M','L','XL','2XL'],
   colours:[{id:'white',name:'White',hex:'#f3f2ef'},{id:'grey',name:'Grey',hex:'#a9abae'},{id:'navy',name:'Navy blue',hex:'#1f2b4a'},{id:'black',name:'Black',hex:'#1b1b1c'},{id:'red',name:'Red',hex:'#b11f2b'}],
-  items:[{id:'hoodie',name:'Hoodie'},{id:'jacket',name:'Jacket'}],
+  items:[{id:'hoodie',name:'Hoodie',price:120},{id:'jacket',name:'Jacket',price:150}],  /* prices in shekels */
   /* sides: [label, where]. Images: art/<id>[-<version>]-front.svg (page 1) and -back.svg (page 2), cropped vector from the print PDFs; PNG_ART lists the few too heavy for SVG.
      pdf: print/<id>[-<version>].pdf. places: a choice of placement, each limited to some items. */
   /* mockups: per design, by item, the colours that have one. Files: mock/<id>-<colour>.jpg (whole image, front + back), -s.jpg small copy for the grid. Jackets have none. */
@@ -375,16 +379,17 @@ function renderDetail(){
     const tr=$('track');tr.onscroll=()=>{const k=Math.round(tr.scrollLeft/tr.clientWidth);[...($('dots')?.children||[])].forEach((e,i)=>e.classList.toggle('on',i===k))};
     tr.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}};
   }
-  $('items').innerHTML=segs(CFG.items.filter(i=>d.items.includes(i.id)),'item',i=>T(i.id));
+  $('items').innerHTML=segs(CFG.items.filter(i=>d.items.includes(i.id)),'item',i=>T(i.id)+' · ₪'+i.price);
   $('fver').hidden=!d.versions;if(d.versions)$('vers').innerHTML=segs(d.versions,'version',v=>v.name);
   $('fplace').hidden=!d.places;if(d.places)$('places').innerHTML=segs(d.places,'place',p=>T(p.name),p=>!p.items.includes(sel.item));
   $('colours').innerHTML=segs(CFG.colours,'colour',c=>T(c.id),()=>false,c=>`<span class="dot" style="background:${c.hex}"></span>`);
   $('sizes').innerHTML=segs(CFG.sizes,'size',s=>s);
-  $('qv').textContent=sel.qty;$('add').disabled=!canWrite;
+  $('qv').textContent=sel.qty;showPrice();$('add').disabled=!canWrite;
 }
 document.querySelector('#v-detail').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;sel[b.dataset.k]=b.dataset.v;renderDetail()});
-$('qm').onclick=()=>{sel.qty=Math.max(1,sel.qty-1);$('qv').textContent=sel.qty};
-$('qp').onclick=()=>{sel.qty=Math.min(50,sel.qty+1);$('qv').textContent=sel.qty};
+const showPrice=()=>{const p=I(sel.item)?.price||0;$('price').innerHTML=`<span class="pv">₪${p*sel.qty}</span>${sel.qty>1?`<span class="pd">${sel.qty} × ₪${p}</span>`:''}`};
+$('qm').onclick=()=>{sel.qty=Math.max(1,sel.qty-1);$('qv').textContent=sel.qty;showPrice()};
+$('qp').onclick=()=>{sel.qty=Math.min(50,sel.qty+1);$('qv').textContent=sel.qty;showPrice()};
 $('name').oninput=()=>store.set('name',$('name').value);
 
 /* ---- describing a line ---- */
@@ -405,7 +410,7 @@ $('add').onclick=async()=>{
   if(!db){st.innerHTML=`<div class="status err">${esc(T('cantSave'))}</div>`;return}
   const o=valid({...sel,name,note:$('note').value,at:Date.now()});if(!o)return;
   const ref=db.collection('merchOrders').doc();$('add').disabled=true;
-  try{await ref.set(o);lastAdded=ref.id;st.innerHTML=`<div class="status ok">${esc(T('addedFor'))} <b>${esc(name)}</b>: ${esc(lineText(o))}. <button class="linkbtn" id="undo">${esc(T('undo'))}</button></div>`;sel.qty=1;$('qv').textContent=1;$('name').value='';$('note').value='';store.set('name','')}
+  try{await ref.set(o);lastAdded=ref.id;st.innerHTML=`<div class="status ok">${esc(T('addedFor'))} <b>${esc(name)}</b>: ${esc(lineText(o))}. <button class="linkbtn" id="undo">${esc(T('undo'))}</button></div>`;sel.qty=1;$('qv').textContent=1;showPrice();$('name').value='';$('note').value='';store.set('name','')}
   catch(e){st.innerHTML=`<div class="status err">${esc(T('couldNotSave'))} (${esc(e.code||'error')})</div>`}
   finally{$('add').disabled=!canWrite}
 };
