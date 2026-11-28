@@ -260,7 +260,7 @@ const cover=(d,i)=>{const m=d.mockups?.hoodie;let c=m&&m.includes(d.cover)?d.cov
   return c?`<span class="tile mock wide"><img src="mock/${d.id}-${c}-s.jpg" alt="${esc(d.name)}" loading="lazy"></span>`
   :`<span class="tile wide art">${d.sides.map((s,i)=>`<img src="${img(d,null,i)}" alt="${esc(d.name)} ${esc(s[0])}" loading="lazy">`).join('')}</span>`};
 $('grid').innerHTML=CFG.designs.map((d,i)=>{const cv=cover(d,i),m=d.mockups?.hoodie||[],cols=CFG.colours.filter(c=>m.includes(c.id));
-  return `<div class="dcard" data-card="${d.id}"><button class="dimg" data-d="${d.id}" aria-label="${esc(d.name)}">${cv}</button>${cols.length>1?`<div class="sw">${cols.map(c=>`<button data-sw="${c.id}" aria-label="${esc(c.name)}" aria-pressed="${c.id===coverCol[d.id]}" style="background:${c.hex}"></button>`).join('')}</div>`:''}</div>`}).join('');
+  return `<div class="dcard" data-card="${d.id}"><button class="dimg" data-d="${d.id}" aria-label="${esc(d.name)}">${cv}</button></div>`}).join('');
 const cardSet=(id,c)=>{const card=document.querySelector(`[data-card="${id}"]`);if(!card||!c)return;coverCol[id]=c;
   xfade(card.querySelector('.tile.mock'),`mock/${id}-${c}-s.jpg`);card.querySelectorAll('[data-sw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sw===c))};
 $('grid').onclick=e=>{const w=e.target.closest('[data-sw]');if(w){cardSet(w.closest('[data-card]').dataset.card,w.dataset.sw);return}const b=e.target.closest('[data-d]');if(b)open(b.dataset.d)};
