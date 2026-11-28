@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="HMEM Merch">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta name="theme-color" content="#17224a">
 <title>Homenetmen Jerusalem | Merch</title>
 <link rel="icon" href="../favicon-32.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -164,6 +171,7 @@ input[type=text],input[type=search]{background:var(--card)}
 .pl .t{overflow-wrap:anywhere}.acts{display:flex;gap:8px}
 @media(max-width:600px){.pl{grid-template-columns:84px minmax(0,1fr);align-items:start}.pl .acts{grid-column:2;justify-content:flex-start}}
 .br{grid-template-columns:minmax(0,11em) minmax(0,1fr) 2.4em}.bl{white-space:normal;line-height:1.2;overflow:visible;padding:3px 0}
+@media(min-width:761px){.detail{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -315,6 +323,14 @@ $('grid').innerHTML=CFG.designs.map((d,i)=>{const cv=cover(d,i),m=d.mockups?.hoo
 const cardSet=(id,c)=>{const card=document.querySelector(`[data-card="${id}"]`);if(!card||!c)return;coverCol[id]=c;
   xfade(card.querySelector('.tile.mock'),`mock/${id}-${c}-s.jpg`);card.querySelectorAll('[data-sw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sw===c))};
 $('grid').onclick=e=>{const w=e.target.closest('[data-sw]');if(w){cardSet(w.closest('[data-card]').dataset.card,w.dataset.sw);return}const b=e.target.closest('[data-d]');if(b)open(b.dataset.d)};
+/* Colour flip on touch screens (iPad): no hover, so cards slowly flip colours on their own, one at a time. */
+if(!matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const cards=[...document.querySelectorAll('[data-card]')].filter(c=>(D(c.dataset.card).mockups?.hoodie||[]).length>1);let k=0;
+  setInterval(()=>{if(document.hidden||$('v-designs').hidden||!cards.length)return;
+    const card=cards[k++%cards.length],r=card.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    const id=card.dataset.card,cols=CFG.colours.map(c=>c.id).filter(c=>D(id).mockups.hoodie.includes(c));
+    cardSet(id,cols[(cols.indexOf(coverCol[id])+1)%cols.length])},1600);
+}
 /* Colour flip: on a computer, hovering a card cycles it through its colours. */
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
   document.querySelectorAll('[data-card]').forEach(card=>{let t=null;const id=card.dataset.card,d=D(id),m=(d.mockups?.hoodie||[]).filter(c=>C(c)),cols=CFG.colours.map(c=>c.id).filter(c=>m.includes(c));
