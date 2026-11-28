@@ -29,7 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dcard{border:0;border-radius:12px;background:none;padding:0;display:block}.dcard .tile{border-radius:12px}.dcard:hover .tile{box-shadow:0 0 0 2px var(--ink)}
 .dcard:hover{border-color:var(--ink)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}.one{grid-column:1/-1;width:calc(50% - 3px);justify-self:center}
-.tile{background:#fff;border-radius:10px;aspect-ratio:1;position:relative;display:block;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.tile{background:var(--bg);border-radius:10px;aspect-ratio:1;position:relative;display:block;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .tile img{position:absolute;left:10%;top:10%;width:80%;height:80%;object-fit:contain}
 .tile.art{display:flex;gap:6%;padding:7% 9%;align-items:center}.tile.art img{position:static;flex:1;min-width:0;height:100%;width:auto}
 .dcard b{font-size:18px;line-height:1.2}.dcard span{font-size:14px;color:var(--mute)}
@@ -47,7 +47,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 #zoom .zbar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;color:#fff;font-weight:700}
 #zoom .zbar button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:none;color:#fff;font-weight:700}
 #zarea{flex:1;overflow:auto;display:grid;place-items:center;padding:0 12px 16px}
-#zarea img{background:#fff;border-radius:10px;max-width:100%;max-height:calc(100vh - 90px);cursor:zoom-in}
+#zarea img{background:var(--bg);border-radius:10px;max-width:100%;max-height:calc(100vh - 90px);cursor:zoom-in}
 #zarea.big{place-items:start}#zarea.big img{max-width:none;max-height:none;width:220%;cursor:zoom-out}
 .slide figcaption{font-size:14px;font-weight:700;margin-top:6px;text-align:center}
 .back{border:0;background:none;color:var(--mute);min-height:44px;padding:0;font-weight:600;margin-bottom:6px}
@@ -101,7 +101,7 @@ tr.sub td{font-weight:700;background:var(--panel)}
 .dcard{transition:transform .2s ease}
 .dcard .tile.mock{background:var(--bg);box-shadow:none}
 .dcard:hover{transform:translateY(-4px)}.dcard:hover .tile{box-shadow:0 14px 30px -18px rgba(23,34,74,.55)}
-.dcard .tile.art{background:var(--card)}
+.dcard .tile.art{background:var(--bg)}
 .preview{background:var(--bg);padding:0}
 .preview .tile.mock{background:var(--bg);box-shadow:none}
 #v-detail .detail>div:last-child,#v-orders,#v-summary{background:var(--card);border-radius:18px;padding:clamp(16px,3vw,28px)}
@@ -116,10 +116,27 @@ tr.sub td{font-weight:700;background:var(--panel)}
 input[type=text],input[type=search]{background:var(--card)}
 @media(prefers-reduced-motion:reduce){.dcard{transition:none}.dcard:hover{transform:none}}
 .hero .home{display:inline-block;color:rgba(255,255,255,.75);text-decoration:none;font-weight:600;font-size:14px;margin:-6px 0 10px;min-height:32px;line-height:32px}.hero .home:hover{color:#fff}
+.gate{position:fixed;inset:0;z-index:20;background:var(--navy);display:grid;place-items:center;padding:20px}
+.gatecard{background:var(--card);border-radius:20px;padding:28px 24px;width:100%;text-align:center;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.gatewrap{width:min(100%,360px)}.gatelogo{height:110px;margin:0 auto 18px;display:block}
+.gatecard h2{font-size:30px;margin-bottom:4px}.gatecard .note{margin:0 0 16px}
+.gatecard input{width:100%;margin-bottom:12px;text-align:center;font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}.gatecard input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(23,34,74,.15)}
+.gatecard .btn{width:100%}
+.gateerr{color:var(--red);font-weight:600;font-size:14px;margin:-4px 0 12px}
+.gatehome{display:inline-block;margin-top:14px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;min-height:32px;line-height:32px}
+.slide .tile,.preview .tile,.dcard .tile.art{box-shadow:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<div id="gate" class="gate" hidden><div class="gatewrap"><img src="logo.svg" alt="Homenetmen" class="gatelogo"><form id="gateForm" class="gatecard" autocomplete="off">
+  <h2>Merch orders</h2>
+  <p class="note">Enter the password to continue</p>
+  <input type="password" id="gatePass" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Password" aria-label="Password">
+  <p class="gateerr" id="gateErr" hidden>Wrong password. Try again.</p>
+  <button class="btn" type="submit">Enter</button>
+  <a class="gatehome" href="../">‹ Home</a>
+</form></div></div>
 <header class="band hero"><div class="wrap">
     <a class="home" href="../">‹ Home</a>
   <div class="titlerow"><img class="logo" src="logo.svg" alt="Homenetmen"><h1>Homenetmen Jerusalem <span>| Merch</span></h1></div>
@@ -181,7 +198,7 @@ const CFG={
   sizes:['S','M','L','XL','2XL'],
   colours:[{id:'white',name:'White',hex:'#f3f2ef'},{id:'grey',name:'Grey',hex:'#a9abae'},{id:'navy',name:'Navy blue',hex:'#1f2b4a'},{id:'black',name:'Black',hex:'#1b1b1c'},{id:'red',name:'Red',hex:'#b11f2b'}],
   items:[{id:'hoodie',name:'Hoodie'},{id:'jacket',name:'Jacket'}],
-  /* sides: [label, where]. Images: thumbs/<id>[-<version>]-front.png for the first page, -back.png for the second.
+  /* sides: [label, where]. Images: art/<id>[-<version>]-front.svg (page 1) and -back.svg (page 2), cropped vector from the print PDFs; PNG_ART lists the few too heavy for SVG.
      pdf: print/<id>[-<version>].pdf. places: a choice of placement, each limited to some items. */
   /* mockups: per design, by item, the colours that have one. Files: mock/<id>-<colour>.jpg (whole image, front + back), -s.jpg small copy for the grid. Jackets have none. */
   designs:[
@@ -209,7 +226,8 @@ const V=(d,v)=>d.versions?.find(x=>x.id===v),P=(d,p)=>d.places?.find(x=>x.id===p
 const store={get(k,d){try{const v=localStorage.getItem('hmc_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('hmc_'+k,JSON.stringify(v))}catch(e){}}};
 const stem=(d,v)=>d.id+(d.versions?'-'+(v||d.versions[0].id):'');
 const mocks=(d,item,colour)=>d.mockups?.[item]?.includes(colour)&&(!d.mockVersion||sel.version===d.mockVersion)?[`mock/${d.id}-${colour}.jpg`]:[];
-const img=(d,v,i)=>`thumbs/${stem(d,v)}-${i?'back':'front'}.png`;
+const PNG_ART=['artsakh-simplified-back','artsakh-detailed-back','artsakh-verydetailed-back'];
+const img=(d,v,i)=>{const k=`${stem(d,v)}-${i?'back':'front'}`;return `art/${k}.${PNG_ART.includes(k)?'png':'svg'}`};
 
 let db=null,canWrite=false,orders=[],cur=null,lastAdded=null,lastPk='';
 const step=n=>{const tr=$('track');if(tr)tr.scrollTo({left:Math.max(0,Math.round(tr.scrollLeft/tr.clientWidth)+n)*tr.clientWidth,behavior:'smooth'})};
@@ -254,7 +272,7 @@ function renderDetail(){
   $('dname').textContent=d.name;
   const pk=[d.id,sel.version,sel.place,sel.item,sel.colour].join('|');
   if(pk!==lastPk){lastPk=pk;
-    const zoomOf=i=>`zoom/${stem(d,sel.version)}-${i?'back':'front'}.jpg`;
+    const zoomOf=i=>img(d,sel.version,i);
     let ms=mocks(d,sel.item,sel.colour).map(src=>({src,z:src,lab:'',mock:1}));
     const sl=[...ms,
       ...(d.places?[{src:img(d,sel.version,0),z:zoomOf(0),lab:'Design · '+P(d,sel.place).name}]:d.sides.map((s,i)=>({src:img(d,sel.version,i),z:zoomOf(i),lab:'Design · '+s[0]})))];
@@ -378,7 +396,7 @@ $('zip').onclick=async()=>{
 
 /* ---- connect ---- */
 show('designs');
-(async()=>{
+const connect=async()=>{
   try{
     if(!window.firebase)throw new Error('firebase');
     if(!firebase.apps.length)firebase.initializeApp(window.FIREBASE_CONFIG);
@@ -393,7 +411,20 @@ show('designs');
     $('ncount').textContent=orders.length?`(${orders.reduce((a,o)=>a+o.qty,0)})`:'';
     if(!$('v-orders').hidden)renderOrders();if(!$('v-summary').hidden)renderSummary();
   },e=>{clearTimeout(t);$('dbnote').textContent='Orders could not be loaded ('+e.code+').'});
-})();
+};
+/* Password screen: a speed bump like Scout Admin's, not real security (the database rules are the real access control). */
+const GATE_PASSPHRASE='Mesrob';
+let gateOk=false;try{gateOk=localStorage.getItem('merch_gate_ok')==='1'}catch(e){}
+if(gateOk){$('gate').hidden=true;connect()}
+else{
+  $('gate').hidden=false;setTimeout(()=>$('gatePass').focus(),60);
+  $('gateForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    if($('gatePass').value===GATE_PASSPHRASE){try{localStorage.setItem('merch_gate_ok','1')}catch(err){}$('gate').hidden=true;connect()}
+    else{$('gateErr').hidden=false;$('gatePass').value='';$('gatePass').focus()}
+  });
+}
+
 }
 </script>
 </body>
