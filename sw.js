@@ -35,6 +35,10 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
 
+  // The Merch app's images and print PDFs change when designs are updated,
+  // so let them go straight to the network instead of being cached forever.
+  if (req.mode !== "navigate" && new URL(req.url).pathname.includes("/merch/")) return;
+
   // Loading the app page itself: prefer the network (so a leader with
   // signal always gets the latest published version) and fall back to the
   // last cached copy when there's no connection.

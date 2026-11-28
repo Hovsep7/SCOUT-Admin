@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homenetmen Jerusalem | Merch</title>
+<link rel="icon" href="../favicon-32.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the order table at a scout event — quick, clear, hard to get wrong.
+   IDEA: a printer's proof sheet: each design shown as it will print, then ticked off by size and colour.
+   PICTURE: the designs themselves, large, on white tiles.
+   COLOUR and TYPE: white ground, near-black ink, one Armenian red for actions; Archivo condensed for headings.
+   LAYOUT: tabs on top; design grid → design page with the choices in one column; orders and summary as clean tables. */
+:root,:root[data-theme]{color-scheme:light;--bg:#dcdbe1;--card:#ffffff;--ink:#141826;--mute:#5b6072;--panel:#efeef2;--line:#d3d2da;--red:#d22630;--navy:#17224a;--blue:#2f6db5;--gold:#e9952b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(16px,3.5vw,40px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-stretch:72%;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.5vw,48px)}h2{font-size:clamp(28px,4vw,40px)}
+.kicker{font-weight:600;color:var(--red);margin:0 0 4px}
+header.band{padding-bottom:0}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px;border-bottom:1px solid var(--line)}
+nav button{border:0;background:none;min-height:46px;padding:0 14px;font-weight:700;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--mute)}
+nav button[aria-current=true]{color:var(--ink);border-color:var(--red)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.dcard{border:0;border-radius:12px;background:none;padding:0;display:block}.dcard .tile{border-radius:12px}.dcard:hover .tile{box-shadow:0 0 0 2px var(--ink)}
+.dcard:hover{border-color:var(--ink)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px}.one{grid-column:1/-1;width:calc(50% - 3px);justify-self:center}
+.tile{background:#fff;border-radius:10px;aspect-ratio:1;position:relative;display:block;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.tile img{position:absolute;left:10%;top:10%;width:80%;height:80%;object-fit:contain}
+.tile.art{display:flex;gap:6%;padding:7% 9%;align-items:center}.tile.art img{position:static;flex:1;min-width:0;height:100%;width:auto}
+.dcard b{font-size:18px;line-height:1.2}.dcard span{font-size:14px;color:var(--mute)}
+.detail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.preview{background:var(--panel);border-radius:18px;padding:12px;position:sticky;top:12px}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;overscroll-behavior-x:contain}.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:center;margin:0}
+.cbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.cbar button.arr{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);font-size:20px;font-weight:700}
+.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}.dots span{width:8px;height:8px;border-radius:50%;background:var(--line)}.dots span.on{background:var(--ink)}
+.tile.mock img{left:0;top:0;width:100%;height:100%;object-fit:contain}.tile.wide,.slide .tile{aspect-ratio:3/2}
+.zbtn{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in;position:relative}
+.zbtn::after{content:'';position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:rgba(20,20,20,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center/18px no-repeat}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:10;display:flex;flex-direction:column}
+#zoom .zbar{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;color:#fff;font-weight:700}
+#zoom .zbar button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:none;color:#fff;font-weight:700}
+#zarea{flex:1;overflow:auto;display:grid;place-items:center;padding:0 12px 16px}
+#zarea img{background:#fff;border-radius:10px;max-width:100%;max-height:calc(100vh - 90px);cursor:zoom-in}
+#zarea.big{place-items:start}#zarea.big img{max-width:none;max-height:none;width:220%;cursor:zoom-out}
+.slide figcaption{font-size:14px;font-weight:700;margin-top:6px;text-align:center}
+.back{border:0;background:none;color:var(--mute);min-height:44px;padding:0;font-weight:600;margin-bottom:6px}
+.field{margin-bottom:20px}.lab{display:block;font-weight:700;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 16px;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.dot{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 1px rgba(128,128,128,.5);flex:none;display:inline-block}
+.sizes button{min-width:56px;justify-content:center}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px}
+.qty button{width:46px;height:46px;border:0;background:none;font-size:22px;font-weight:700}
+.qty output{min-width:34px;text-align:center;font-weight:700;font-size:18px}
+input[type=text],input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;width:100%}
+.namerow{display:flex;gap:8px}.namerow input{flex:1}
+.btn{min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--red);color:#fff;font-weight:700;font-size:16px}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.status{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--panel)}
+.status.ok{border-left:4px solid #1f7a3a}.status.err{border-left:4px solid var(--red)}
+.linkbtn{border:0;background:none;text-decoration:underline;font-weight:700;padding:0 4px;min-height:32px}
+.note{font-size:14px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0}
+.card{background:var(--panel);border-radius:12px;padding:12px 14px}.card b{display:block;font-size:30px;font-stretch:72%;line-height:1.1}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}
+tr.sub td{font-weight:700;background:var(--panel)}
+.person{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.person h3{margin:0 0 6px;font-size:18px;display:flex;justify-content:space-between;gap:10px}
+.person h3 span{color:var(--mute);font-weight:600;font-size:15px;white-space:nowrap}
+.pl{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.pl .t{flex:1;font-size:15px}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.detail{grid-template-columns:minmax(0,1fr)}.preview{position:static}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.dcard{transition:border-color .15s}}
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,var(--red) 0 33.4%,var(--blue) 0 66.7%,var(--gold) 0)}
+.hero .wrap{position:relative}
+.hero .mark{position:absolute;right:-20px;top:-30px;height:clamp(200px,28vw,300px);opacity:.08;pointer-events:none}
+.titlerow{display:flex;align-items:center;gap:14px}
+.titlerow .logo{height:clamp(56px,8vw,78px);width:auto;flex:none}
+.hero h1{color:#fff;letter-spacing:.2px}.hero h1 span{color:var(--gold);font-weight:600}
+.hero nav{border-bottom:0;margin-top:22px;padding-bottom:6px}
+.hero nav button{color:rgba(255,255,255,.66);border-bottom-width:4px}
+.hero nav button[aria-current=true]{color:#fff;border-color:var(--gold)}
+.hero nav button:hover{color:#fff}
+.hero #access{color:rgba(255,255,255,.75);margin:6px 0 14px}
+.dcard{transition:transform .2s ease}
+.dcard .tile.mock{background:var(--bg);box-shadow:none}
+.dcard:hover{transform:translateY(-4px)}.dcard:hover .tile{box-shadow:0 14px 30px -18px rgba(23,34,74,.55)}
+.dcard .tile.art{background:var(--card)}
+.preview{background:var(--bg);padding:0}
+.preview .tile.mock{background:var(--bg);box-shadow:none}
+#v-detail .detail>div:last-child,#v-orders,#v-summary{background:var(--card);border-radius:18px;padding:clamp(16px,3vw,28px)}
+#v-detail .detail>div:last-child{box-shadow:0 18px 40px -30px rgba(23,34,74,.5)}
+.back{color:var(--navy)}
+.seg button{background:var(--card)}
+.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.ghost{background:var(--card)}
+.person{background:var(--card)}
+.card{background:var(--panel)}
+.status{background:var(--panel)}
+input[type=text],input[type=search]{background:var(--card)}
+@media(prefers-reduced-motion:reduce){.dcard{transition:none}.dcard:hover{transform:none}}
+.hero .home{display:inline-block;color:rgba(255,255,255,.75);text-decoration:none;font-weight:600;font-size:14px;margin:-6px 0 10px;min-height:32px;line-height:32px}.hero .home:hover{color:#fff}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+    <a class="home" href="../">‹ Home</a>
+  <div class="titlerow"><img class="logo" src="logo.svg" alt="Homenetmen"><h1>Homenetmen Jerusalem <span>| Merch</span></h1></div>
+  <nav id="nav"><button data-v="designs" aria-current="true">Designs</button><button data-v="orders" aria-current="false">Orders <span id="ncount"></span></button><button data-v="summary" aria-current="false">Summary &amp; print</button></nav>
+  <p class="note" id="access" hidden></p>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <section id="v-designs">
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="v-detail" hidden>
+    <button class="back" id="back">← All designs</button>
+    <div class="detail">
+      <div class="preview" id="preview"></div>
+      <div>
+        <h2 id="dname" style="margin-bottom:18px"></h2>
+        <div class="field"><label class="lab" for="name">Name</label>
+          <div class="namerow"><input type="text" id="name" maxlength="80" autocomplete="off" placeholder="Full name"></div></div>
+        <div class="field"><span class="lab">Item</span><div class="seg" id="items"></div></div>
+        <div class="field" id="fver"><span class="lab">Version</span><div class="seg" id="vers"></div></div>
+        <div class="field" id="fplace"><span class="lab">Print placement</span><div class="seg" id="places"></div></div>
+        <div class="field"><span class="lab">Colour</span><div class="seg" id="colours"></div></div>
+        <div class="field"><span class="lab">Size</span><div class="seg sizes" id="sizes"></div></div>
+        <div class="field"><span class="lab">Quantity</span>
+          <div class="row"><div class="qty"><button id="qm" aria-label="One less">−</button><output id="qv">1</output><button id="qp" aria-label="One more">+</button></div>
+          <button class="btn" id="add">Add to order</button></div></div>
+        <div id="addst" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-orders" hidden>
+    <div class="row" style="margin-bottom:14px"><input type="search" id="q" placeholder="Search by name" style="max-width:360px" aria-label="Search by name"></div>
+    <div id="people"></div>
+  </section>
+
+  <section id="v-summary" hidden>
+    <div class="row" style="margin-bottom:10px"><button class="btn" id="zip">Download print pack (.zip)</button><button class="btn ghost" id="copysum">Copy summary</button></div>
+    <p class="note" id="zipnote" role="status"></p>
+    <div class="scroll"><table class="stack" id="sumtab"></table></div>
+  </section>
+  <p class="note" id="dbnote"></p>
+</div></main>
+<div id="zoom" hidden role="dialog" aria-modal="true" aria-label="Zoomed design"><div class="zbar"><span id="zlab"></span><button id="zclose">Close</button></div><div id="zarea"><img id="zimg" alt=""></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script>
+  /* Same Firebase project as Scout Admin; merch orders live in their own "merchOrders" collection. */
+  window.FIREBASE_CONFIG={apiKey:"AIzaSyCCUhIsJeqsGTu9Nr_v2kFXL5DbjcK_aiA",authDomain:"scout-admin-218a7.firebaseapp.com",projectId:"scout-admin-218a7",storageBucket:"scout-admin-218a7.firebasestorage.app",messagingSenderId:"554067005715",appId:"1:554067005715:web:6ab8e187878513b4b70ae6"};
+</script>
+<script>
+{
+/* ================= CONFIG — products, colours, sizes, designs ================= */
+const CFG={
+  sizes:['S','M','L','XL','2XL'],
+  colours:[{id:'white',name:'White',hex:'#f3f2ef'},{id:'grey',name:'Grey',hex:'#a9abae'},{id:'navy',name:'Navy blue',hex:'#1f2b4a'},{id:'black',name:'Black',hex:'#1b1b1c'},{id:'red',name:'Red',hex:'#b11f2b'}],
+  items:[{id:'hoodie',name:'Hoodie'},{id:'jacket',name:'Jacket'}],
+  /* sides: [label, where]. Images: thumbs/<id>[-<version>]-front.png for the first page, -back.png for the second.
+     pdf: print/<id>[-<version>].pdf. places: a choice of placement, each limited to some items. */
+  /* mockups: per design, by item, the colours that have one. Files: mock/<id>-<colour>.jpg (whole image, front + back), -s.jpg small copy for the grid. Jackets have none. */
+  designs:[
+    {id:'vahan',cover:'black',mockups:{hoodie:['white','grey','navy','black','red']},name:'Vahan – Oratsuyts',file:'Vahan-Oratsuyts',items:['hoodie','jacket'],sides:[['Front','small, to the side'],['Back','centred']]},
+    {id:'stamp',cover:'grey',mockups:{hoodie:['white','grey','navy','black','red']},name:'Hayasdan Stamp',file:'HayasdanStamp',items:['hoodie'],sides:[['Front','centred'],['Back','centred']]},
+    {id:'jlmcross',cover:'red',mockups:{hoodie:['white','grey','navy','black','red']},name:'JLM Cross',file:'JLMCross',items:['hoodie','jacket'],sides:[['Front','small, to the side']]},
+    {id:'ihmj',cover:'navy',mockups:{hoodie:['white','grey','navy','black','red']},name:'I Homenetmen Jerusalem',file:'IHomenetmenJerusalem',items:['hoodie','jacket'],sides:[['Back','centred']]},
+    {id:'vankitur',cover:'white',mockups:{hoodie:['white','grey','navy','black','red']},name:'Jerusalem – Vanki Tur',file:'Jerusalem-VankiTur',items:['hoodie','jacket'],sides:[['Front','small, to the side'],['Back','centred']]},
+    {id:'tricolour',cover:'black',mockups:{hoodie:['white','grey','navy','black']},name:'Jerusalem Tricolour',file:'JerusalemTricolour',items:['hoodie','jacket'],sides:[['Front','small, to the side']]},
+    {id:'trchnakir',cover:'grey',mockups:{hoodie:['white','grey','navy','black','red']},name:'Trchnakir',file:'Trchnakir',items:['hoodie','jacket'],sides:[['Front','small, to the side'],['Back','centred']]},
+    {id:'scoutagan',cover:'red',mockups:{hoodie:['white','grey','navy','black','red']},name:'Jerusalem – Scoutagan',file:'Jerusalem-Scoutagan',items:['hoodie','jacket'],sides:[['Front','small, to the side'],['Back','centred']]},
+    {id:'arf',cover:'navy',mockups:{hoodie:['white','grey','navy','black','red']},name:'ARF',file:'ARF',items:['hoodie','jacket'],sides:[['Front','small, to the side'],['Back','centred']]},
+    {id:'artsakh',cover:'white',mockups:{hoodie:['white','grey','navy','black','red']},mockVersion:'simplified',name:'Artsakh',file:'Artsakh',items:['hoodie','jacket'],sides:[['Front','small, to the side'],['Back','centred']],
+     versions:[{id:'simplified',name:'Simplified',file:'Simplified'},{id:'detailed',name:'Detailed',file:'Detailed'},{id:'verydetailed',name:'Very detailed',file:'VeryDetailed'}]},
+    {id:'ararat',cover:'black',mockups:{hoodie:['white','grey','navy','black','red']},name:'Ararat – Partsratsir Partsratsur',file:'Ararat',items:['hoodie','jacket'],sides:[['Print','centred']],
+     places:[{id:'front',name:'Front',print:'Front, centred',file:'Front',items:['hoodie']},{id:'back',name:'Back',print:'Back, centred',file:'Back',items:['hoodie','jacket']}]}
+  ]
+};
+/* ============================================================================ */
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D=id=>CFG.designs.find(d=>d.id===id),I=id=>CFG.items.find(i=>i.id===id),C=id=>CFG.colours.find(c=>c.id===id);
+const V=(d,v)=>d.versions?.find(x=>x.id===v),P=(d,p)=>d.places?.find(x=>x.id===p);
+const store={get(k,d){try{const v=localStorage.getItem('hmc_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('hmc_'+k,JSON.stringify(v))}catch(e){}}};
+const stem=(d,v)=>d.id+(d.versions?'-'+(v||d.versions[0].id):'');
+const mocks=(d,item,colour)=>d.mockups?.[item]?.includes(colour)&&(!d.mockVersion||sel.version===d.mockVersion)?[`mock/${d.id}-${colour}.jpg`]:[];
+const img=(d,v,i)=>`thumbs/${stem(d,v)}-${i?'back':'front'}.png`;
+
+let db=null,canWrite=false,orders=[],cur=null,lastAdded=null,lastPk='';
+const step=n=>{const tr=$('track');if(tr)tr.scrollTo({left:Math.max(0,Math.round(tr.scrollLeft/tr.clientWidth)+n)*tr.clientWidth,behavior:'smooth'})};
+const sel={design:null,item:'hoodie',version:null,place:null,colour:'black',size:'M',qty:1};
+$('name').value=store.get('name','');
+
+/* ---- views ---- */
+function show(v){
+  for(const s of ['designs','detail','orders','summary'])$('v-'+s).hidden=s!==v;
+  for(const b of $('nav').children)b.setAttribute('aria-current',b.dataset.v===(v==='detail'?'designs':v));
+  if(v==='summary')renderSummary();if(v==='orders')renderOrders();
+}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b){show(b.dataset.v);window.scrollTo({top:0})}};
+
+/* ---- design grid ---- */
+const CYCLE=['black','navy','red','grey','white'],coverCol={};
+const cover=(d,i)=>{const m=d.mockups?.hoodie;let c=m&&m.includes(d.cover)?d.cover:null;if(m&&!c)for(let k=0;k<CYCLE.length;k++){const x=CYCLE[(i+k)%CYCLE.length];if(m.includes(x)){c=x;break}}coverCol[d.id]=c;
+  return c?`<span class="tile mock wide"><img src="mock/${d.id}-${c}-s.jpg" alt="${esc(d.name)}" loading="lazy"></span>`
+  :`<span class="tile wide art">${d.sides.map((s,i)=>`<img src="${img(d,null,i)}" alt="${esc(d.name)} ${esc(s[0])}" loading="lazy">`).join('')}</span>`};
+$('grid').innerHTML=CFG.designs.map((d,i)=>`<button class="dcard" data-d="${d.id}" aria-label="${esc(d.name)}">${cover(d,i)}</button>`).join('');
+$('grid').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;open(b.dataset.d)};
+function open(id){
+  const d=D(id);cur=d;sel.design=id;sel.version=d.versions?d.versions[0].id:null;sel.place=d.places?d.places[0].id:null;sel.qty=1;
+  if(!d.items.includes(sel.item))sel.item=d.items[0];
+  if(coverCol[id])sel.colour=coverCol[id];
+  $('addst').innerHTML='';lastPk='';renderDetail();show('detail');window.scrollTo({top:0});
+}
+$('back').onclick=()=>show('designs');
+$('preview').addEventListener('click',e=>{const a=e.target.closest('[data-step]');if(a){step(+a.dataset.step);return}const b=e.target.closest('.zbtn');if(!b)return;$('zimg').src=b.dataset.z;$('zimg').alt=b.dataset.l;$('zlab').textContent='Tap to zoom';$('zarea').classList.remove('big');$('zoom').hidden=false;$('zclose').focus()});
+const zclose=()=>{$('zoom').hidden=true;$('zimg').removeAttribute('src')};
+$('zclose').onclick=zclose;
+$('zarea').onclick=e=>{if(e.target.id==='zimg')$('zarea').classList.toggle('big');else zclose()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').hidden)zclose()});
+
+/* ---- detail ---- */
+function fix(){
+  const d=cur;if(d.places){const p=P(d,sel.place);if(!p.items.includes(sel.item)){const q=d.places.find(x=>x.items.includes(sel.item));sel.place=q.id}}
+}
+const segs=(list,key,lab,dis=()=>false,extra=()=>'')=>list.map(x=>`<button data-k="${key}" data-v="${x.id??x}" aria-pressed="${(x.id??x)===sel[key]}" ${dis(x)?'disabled':''}>${extra(x)}${esc(lab(x))}</button>`).join('');
+function renderDetail(){
+  fix();const d=cur;
+  $('dname').textContent=d.name;
+  const pk=[d.id,sel.version,sel.place,sel.item,sel.colour].join('|');
+  if(pk!==lastPk){lastPk=pk;
+    const zoomOf=i=>`zoom/${stem(d,sel.version)}-${i?'back':'front'}.jpg`;
+    let ms=mocks(d,sel.item,sel.colour).map(src=>({src,z:src,lab:'',mock:1}));
+    const sl=[...ms,
+      ...(d.places?[{src:img(d,sel.version,0),z:zoomOf(0),lab:'Design · '+P(d,sel.place).name}]:d.sides.map((s,i)=>({src:img(d,sel.version,i),z:zoomOf(i),lab:'Design · '+s[0]})))];
+    $('preview').innerHTML=`<div class="track" id="track" tabindex="0" aria-label="Images, swipe for more">${sl.map(x=>`<figure class="slide"><button class="zbtn" data-z="${esc(x.z)}" data-l="${esc(x.lab||d.name)}" aria-label="Zoom in"><span class="tile${x.mock?' mock':''}"><img src="${esc(x.src)}" alt="${esc(x.lab||d.name)}"></span></button>${x.lab?`<figcaption>${esc(x.lab)}</figcaption>`:''}</figure>`).join('')}</div>`+
+      (sl.length>1?`<div class="cbar"><button class="arr" data-step="-1" aria-label="Previous image">‹</button><div class="dots" id="dots">${sl.map((_,i)=>`<span class="${i?'':'on'}"></span>`).join('')}</div><button class="arr" data-step="1" aria-label="Next image">›</button></div>`:'');
+    const tr=$('track');tr.onscroll=()=>{const k=Math.round(tr.scrollLeft/tr.clientWidth);[...($('dots')?.children||[])].forEach((e,i)=>e.classList.toggle('on',i===k))};
+    tr.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}};
+  }
+  $('items').innerHTML=segs(CFG.items.filter(i=>d.items.includes(i.id)),'item',i=>i.name);
+  $('fver').hidden=!d.versions;if(d.versions)$('vers').innerHTML=segs(d.versions,'version',v=>v.name);
+  $('fplace').hidden=!d.places;if(d.places)$('places').innerHTML=segs(d.places,'place',p=>p.name,p=>!p.items.includes(sel.item));
+  $('colours').innerHTML=segs(CFG.colours,'colour',c=>c.name,()=>false,c=>`<span class="dot" style="background:${c.hex}"></span>`);
+  $('sizes').innerHTML=segs(CFG.sizes,'size',s=>s);
+  $('qv').textContent=sel.qty;$('add').disabled=!canWrite;
+}
+document.querySelector('#v-detail').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;sel[b.dataset.k]=b.dataset.v;renderDetail()});
+$('qm').onclick=()=>{sel.qty=Math.max(1,sel.qty-1);$('qv').textContent=sel.qty};
+$('qp').onclick=()=>{sel.qty=Math.min(50,sel.qty+1);$('qv').textContent=sel.qty};
+$('name').oninput=()=>store.set('name',$('name').value);
+
+/* ---- describing a line ---- */
+const placeText=l=>{const d=D(l.design);return d.places?P(d,l.place).print:d.sides.map(s=>`${s[0]}: ${s[1]}`).join(' + ')};
+const designText=l=>{const d=D(l.design),v=V(d,l.version);return d.name+(v?` (${v.name})`:'')};
+const lineText=l=>`${I(l.item).name} · ${designText(l)}${l.place?' · '+P(D(l.design),l.place).name:''} · ${C(l.colour).name} · ${l.size} × ${l.qty}`;
+function valid(o){
+  const d=D(o?.design);if(!d||!d.items.includes(o.item)||!C(o.colour)||!CFG.sizes.includes(o.size))return null;
+  if(d.versions&&!V(d,o.version))return null;if(d.places&&!(P(d,o.place)?.items.includes(o.item)))return null;
+  const name=String(o.name||'').trim().slice(0,80);if(!name)return null;
+  return {name,design:d.id,item:o.item,version:d.versions?o.version:null,place:d.places?o.place:null,colour:o.colour,size:o.size,qty:Math.max(1,Math.min(99,parseInt(o.qty)||1)),at:+o.at||0};
+}
+
+/* ---- add ---- */
+$('add').onclick=async()=>{
+  const name=$('name').value.trim(),st=$('addst');
+  if(!name){st.innerHTML='<div class="status err">Write the person’s name first.</div>';$('name').focus();return}
+  if(!db){st.innerHTML='<div class="status err">Orders can’t be saved in this view.</div>';return}
+  const o=valid({...sel,name,at:Date.now()});if(!o)return;
+  const ref=db.collection('merchOrders').doc();$('add').disabled=true;
+  try{await ref.set(o);lastAdded=ref.id;st.innerHTML=`<div class="status ok">Added for <b>${esc(name)}</b>: ${esc(lineText(o))}. <button class="linkbtn" id="undo">Undo</button></div>`;sel.qty=1;$('qv').textContent=1;$('name').value='';store.set('name','')}
+  catch(e){st.innerHTML=`<div class="status err">Could not save (${esc(e.code||'error')}). Try again.</div>`}
+  finally{$('add').disabled=!canWrite}
+};
+$('addst').addEventListener('click',async e=>{if(e.target.id!=='undo'||!lastAdded)return;try{await db.doc('merchOrders/'+lastAdded).delete();lastAdded=null;$('addst').innerHTML='<div class="status">Removed.</div>'}catch(err){}});
+
+/* ---- orders by person ---- */
+function renderOrders(){
+  const q=$('q').value.trim().toLowerCase(),by=new Map();
+  for(const o of orders){const k=o.name.toLowerCase();if(q&&!k.includes(q))continue;if(!by.has(k))by.set(k,{name:o.name,lines:[]});by.get(k).lines.push(o)}
+  const ps=[...by.values()].sort((a,b)=>a.name.localeCompare(b.name));
+  $('people').innerHTML=ps.length?ps.map(p=>`<div class="person"><h3>${esc(p.name)}<span>${p.lines.reduce((a,l)=>a+l.qty,0)} pcs</span></h3>${p.lines.map(l=>`<div class="pl"><span class="dot" style="background:${C(l.colour).hex}"></span><span class="t">${esc(lineText(l))}</span>${canWrite?`<button class="btn ghost sm" data-del="${esc(l.id)}">Delete</button>`:''}</div>`).join('')}</div>`).join('')
+    :`<p class="note">${orders.length?'No one matches that name.':'No orders yet. Open a design to add the first one.'}</p>`;
+}
+$('q').oninput=renderOrders;
+$('people').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-del]');if(!b||!db)return;
+  if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Tap again';setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent='Delete'}},3500);return}
+  b.disabled=true;try{await db.doc('merchOrders/'+b.dataset.del).delete()}catch(err){b.disabled=false;b.textContent='Failed'}
+});
+
+/* ---- summary ---- */
+const ix=(a,v)=>a.indexOf(v);
+function groups(){
+  const m=new Map();
+  for(const o of orders){const k=[o.item,o.design,o.version,o.place,o.colour,o.size].join('|');const g=m.get(k)||{...o,qty:0};if(!m.has(k))m.set(k,g);g.qty+=o.qty}
+  const ii=CFG.items.map(i=>i.id),dd=CFG.designs.map(d=>d.id),cc=CFG.colours.map(c=>c.id);
+  return [...m.values()].sort((a,b)=>ix(ii,a.item)-ix(ii,b.item)||ix(dd,a.design)-ix(dd,b.design)||String(a.version).localeCompare(String(b.version))||String(a.place).localeCompare(String(b.place))||ix(cc,a.colour)-ix(cc,b.colour)||ix(CFG.sizes,a.size)-ix(CFG.sizes,b.size));
+}
+const fname=g=>{const d=D(g.design),v=V(d,g.version),p=P(d,g.place);return `${I(g.item).name}_${d.file}${v?'-'+v.file:''}${p?'-'+p.file:''}_${C(g.colour).name.split(/\s+/).map(w=>w[0].toUpperCase()+w.slice(1)).join('')}_${g.size}_x${g.qty}.pdf`};
+const pdfOf=g=>`print/${stem(D(g.design),g.version)}.pdf`;
+function renderSummary(){
+  const G=groups(),total=G.reduce((a,g)=>a+g.qty,0),people=new Set(orders.map(o=>o.name.toLowerCase())).size;
+  
+  let rows='',last='';
+  for(const g of G){const k=[g.item,g.design,g.version,g.place,g.colour].join('|');
+    if(k!==last){last=k;const s=G.filter(x=>[x.item,x.design,x.version,x.place,x.colour].join('|')===k).reduce((a,x)=>a+x.qty,0);
+      rows+=`<tr class="sub"><td>${esc(I(g.item).name)}</td><td>${esc(designText(g))}${g.place?' · '+esc(P(D(g.design),g.place).name):''}</td><td>${esc(C(g.colour).name)}</td><td></td><td class="n">${s}</td></tr>`}
+    rows+=`<tr><td></td><td></td><td></td><td>${g.size}</td><td class="n">${g.qty}</td></tr>`}
+  $('sumtab').innerHTML=`<thead><tr><th>Item</th><th>Design</th><th>Colour</th><th>Size</th><th class="n">Qty</th></tr></thead><tbody>${rows||'<tr><td colspan="5" class="note">No orders yet.</td></tr>'}</tbody>`;
+  $('zip').disabled=$('copysum').disabled=!G.length;
+}
+const summaryText=()=>{const G=groups();return 'Homenetmen Jerusalem – print order\n\n'+G.map(g=>`${I(g.item).name} | ${designText(g)} | ${placeText(g)} | ${C(g.colour).name} | ${g.size} | ${g.qty}`).join('\n')+`\n\nTotal: ${G.reduce((a,g)=>a+g.qty,0)} pieces`};
+$('copysum').onclick=async()=>{try{await navigator.clipboard.writeText(summaryText());$('zipnote').textContent='Summary copied.'}catch(e){$('zipnote').textContent='Copy was blocked in this view.'}};
+
+const loadJs=src=>new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+const csv=rows=>'﻿'+rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
+function summaryPdf(G,date){
+  const d=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'landscape'}),total=G.reduce((a,g)=>a+g.qty,0),asc=s=>s.replace(/–/g,'-');
+  d.setFont('helvetica','bold');d.setFontSize(17);d.text('Homenetmen Jerusalem - Print order',12,16);
+  d.setFont('helvetica','normal');d.setFontSize(10);d.text(`Prepared ${date}   |   ${total} pieces   |   ${G.length} print files`,12,23);
+  const X=[12,32,92,160,192,212],R=285;let y=34;
+  const head=()=>{d.setFont('helvetica','bold');d.setFontSize(9);['Item','Design','Placement','Garment colour','Size','File'].forEach((t,i)=>d.text(t,X[i],y));d.text('Qty',R,y,{align:'right'});d.line(12,y+2,R,y+2);y+=7;d.setFont('helvetica','normal');d.setFontSize(9)};
+  head();
+  for(const g of G){if(y>195){d.addPage();y=16;head()}
+    const cells=[I(g.item).name,asc(designText(g)),asc(placeText(g)),C(g.colour).name,g.size,fname(g)];const w=[18,58,66,30,18,62];
+    const lines=cells.map((c,i)=>d.splitTextToSize(c,w[i]));const h=Math.max(...lines.map(l=>l.length))*4;
+    lines.forEach((l,i)=>d.text(l,X[i],y));d.text(String(g.qty),R,y,{align:'right'});d.setDrawColor(220);d.line(12,y+h-1.5,R,y+h-1.5);d.setDrawColor(0);y+=h+3}
+  y+=4;if(y>185){d.addPage();y=16}d.setFont('helvetica','bold');d.setFontSize(10);d.text('Totals',12,y);y+=6;d.setFont('helvetica','normal');
+  for(const i of CFG.items){const n=G.filter(g=>g.item===i.id).reduce((a,g)=>a+g.qty,0);if(!n)continue;
+    const bc=CFG.colours.map(c=>[c.name,G.filter(g=>g.item===i.id&&g.colour===c.id).reduce((a,g)=>a+g.qty,0)]).filter(x=>x[1]).map(x=>`${x[0]} ${x[1]}`).join(', ');
+    const bs=CFG.sizes.map(s=>[s,G.filter(g=>g.item===i.id&&g.size===s).reduce((a,g)=>a+g.qty,0)]).filter(x=>x[1]).map(x=>`${x[0]} ${x[1]}`).join(', ');
+    d.text(`${i.name}s: ${n}   |   colours: ${bc}   |   sizes: ${bs}`,12,y,{maxWidth:270});y+=6}
+  d.text(`All pieces: ${total}`,12,y);return d.output('blob');
+}
+$('zip').onclick=async()=>{
+  const btn=$('zip'),note=$('zipnote');btn.disabled=true;note.textContent='Building the print pack…';
+  try{
+    await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');await loadJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    const G=groups(),date=new Date().toISOString().slice(0,10),root=`Homenetmen_Print_Pack_${date}/`,zip=new window.JSZip(),cache={},missing=[];
+    for(const g of G){const src=pdfOf(g);if(!(src in cache)){try{const r=await fetch(src);cache[src]=r.ok?await r.arrayBuffer():null}catch(e){cache[src]=null}}
+      if(cache[src])zip.file(root+'print-files/'+fname(g),cache[src]);else missing.push(fname(g))}
+    zip.file(root+'Print_Order_Summary.pdf',summaryPdf(G,date));
+    zip.file(root+'Print_Order_Summary.csv',csv([['Item','Design','Placement','Garment colour','Size','Qty','File'],...G.map(g=>[I(g.item).name,designText(g),placeText(g),C(g.colour).name,g.size,g.qty,fname(g)])]));
+    zip.file(root+'Orders_by_name.csv',csv([['Name','Item','Design','Placement','Colour','Size','Qty'],...[...orders].sort((a,b)=>a.name.localeCompare(b.name)).map(o=>[o.name,I(o.item).name,designText(o),placeText(o),C(o.colour).name,o.size,o.qty])]));
+    if(missing.length)zip.file(root+'MISSING_FILES.txt','These print files were not found:\n'+missing.join('\n'));
+    const blob=await zip.generateAsync({type:'blob'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=`Homenetmen_Print_Pack_${date}.zip`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    note.textContent=`Print pack saved: ${G.length} print file${G.length===1?'':'s'}${missing.length?`, ${missing.length} missing (see MISSING_FILES.txt)`:''}.`;
+  }catch(e){note.textContent=e&&e.code==='declined'?'Download cancelled.':'Could not build the print pack. Try again.'}
+  finally{btn.disabled=!orders.length}
+};
+
+/* ---- connect ---- */
+show('designs');
+(async()=>{
+  try{
+    if(!window.firebase)throw new Error('firebase');
+    if(!firebase.apps.length)firebase.initializeApp(window.FIREBASE_CONFIG);
+    await firebase.auth().signInAnonymously();
+    db=firebase.firestore();canWrite=true;
+  }catch(e){$('access').hidden=false;$('access').textContent='Can’t connect to the order database. Check the internet connection and reload.';return}
+  if(cur)renderDetail();
+  const t=setTimeout(()=>{$('dbnote').textContent='Orders can’t be reached yet. They will appear when the connection returns.'},10000);
+  db.collection('merchOrders').orderBy('at','asc').onSnapshot(s=>{
+    if(!s.metadata.fromCache){clearTimeout(t);$('dbnote').textContent=''}
+    orders=s.docs.map(x=>{const o=valid(x.data());return o&&{...o,id:x.id}}).filter(Boolean);
+    $('ncount').textContent=orders.length?`(${orders.reduce((a,o)=>a+o.qty,0)})`:'';
+    if(!$('v-orders').hidden)renderOrders();if(!$('v-summary').hidden)renderSummary();
+  },e=>{clearTimeout(t);$('dbnote').textContent='Orders could not be loaded ('+e.code+').'});
+})();
+}
+</script>
+</body>
+</html>
