@@ -144,6 +144,9 @@ input[type=text],input[type=search]{background:var(--card)}
 .ed .wide{grid-column:1/-1}.ef{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
 .ef input,.ef select{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;min-height:44px;width:100%}
 .ederr{grid-column:1/-1;color:var(--red);font-weight:600;margin:0}
+.onote{display:block;font-style:normal;color:var(--mute);font-size:14px;margin-top:2px}.onote::before{content:'“'}.onote::after{content:'”'}
+.lab .opt{font-weight:400;color:var(--mute);font-size:13px}
+#note{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;width:100%}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -181,6 +184,7 @@ input[type=text],input[type=search]{background:var(--card)}
         <div class="field" id="fplace"><span class="lab" data-t="placement">Print placement</span><div class="seg" id="places"></div></div>
         <div class="field"><span class="lab" data-t="colour">Colour</span><div class="seg" id="colours"></div></div>
         <div class="field"><span class="lab" data-t="size">Size</span><div class="seg sizes" id="sizes"></div></div>
+        <div class="field"><label class="lab" for="note"><span data-t="note">Note</span> <small class="opt" data-t="optional">(optional)</small></label><input type="text" id="note" maxlength="200" autocomplete="off" placeholder="e.g. for her son, age 12" data-tp="notePh"></div>
         <div class="field"><span class="lab" data-t="qty">Quantity</span>
           <div class="row"><div class="qty"><button id="qm" aria-label="One less" data-ta="less">−</button><output id="qv">1</output><button id="qp" aria-label="One more" data-ta="more">+</button></div>
           <button class="btn" id="add" data-t="add">Add to order</button></div></div>
@@ -245,7 +249,7 @@ const STR={en:{org:'Homenetmen Jerusalem',merch:'Merch',home:'‹ Home',designs:
   gateTitle:'Merch orders',gateSub:'Enter the password to continue',password:'Password',gateErr:'Wrong password. Try again.',enter:'Enter',
   hoodie:'Hoodie',jacket:'Jacket',white:'White',grey:'Grey',navy:'Navy blue',black:'Black',red:'Red',Front:'Front',Back:'Back',Print:'Print',design:'Design',
   addedFor:'Added for',undo:'Undo',removed:'Removed.',nameFirst:'Write the person’s name first.',cantSave:'Orders can’t be saved right now.',couldNotSave:'Could not save. Try again.',
-  del:'Delete',edit:'Edit',save:'Save',cancel:'Cancel',saving:'Saving…',tapAgain:'Tap again',failed:'Failed',pcs:'pcs',noMatch:'No one matches that name.',noOrders:'No orders yet. Open a design to add the first one.',noOrdersShort:'No orders yet.',
+  note:'Note',optional:'(optional)',notePh:'e.g. for her son, age 12',del:'Delete',edit:'Edit',save:'Save',cancel:'Cancel',saving:'Saving…',tapAgain:'Tap again',failed:'Failed',pcs:'pcs',noMatch:'No one matches that name.',noOrders:'No orders yet. Open a design to add the first one.',noOrdersShort:'No orders yet.',
   copied:'Summary copied.',copyBlocked:'Copy was blocked.',building:'Building the print pack…',saved:'Print pack saved: {n} print files.',missing:'{m} missing (see MISSING_FILES.txt).',
   zipFail:'Could not build the print pack. Try again.',connErr:'Can’t connect to the order database. Check the internet connection and reload.',
   dbSlow:'Orders can’t be reached yet. They will appear when the connection returns.',dbFail:'Orders could not be loaded.'}};
@@ -355,7 +359,7 @@ function valid(o){
   const d=D(o?.design);if(!d||!d.items.includes(o.item)||!C(o.colour)||!CFG.sizes.includes(o.size))return null;
   if(d.versions&&!V(d,o.version))return null;if(d.places&&!(P(d,o.place)?.items.includes(o.item)))return null;
   const name=String(o.name||'').trim().slice(0,80);if(!name)return null;
-  return {name,design:d.id,item:o.item,version:d.versions?o.version:null,place:d.places?o.place:null,colour:o.colour,size:o.size,qty:Math.max(1,Math.min(99,parseInt(o.qty)||1)),at:+o.at||0};
+  return {name,design:d.id,item:o.item,version:d.versions?o.version:null,place:d.places?o.place:null,colour:o.colour,size:o.size,qty:Math.max(1,Math.min(99,parseInt(o.qty)||1)),note:String(o.note||'').trim().slice(0,200),at:+o.at||0};
 }
 
 /* ---- add ---- */
@@ -363,9 +367,9 @@ $('add').onclick=async()=>{
   const name=$('name').value.trim(),st=$('addst');
   if(!name){st.innerHTML=`<div class="status err">${esc(T('nameFirst'))}</div>`;$('name').focus();return}
   if(!db){st.innerHTML=`<div class="status err">${esc(T('cantSave'))}</div>`;return}
-  const o=valid({...sel,name,at:Date.now()});if(!o)return;
+  const o=valid({...sel,name,note:$('note').value,at:Date.now()});if(!o)return;
   const ref=db.collection('merchOrders').doc();$('add').disabled=true;
-  try{await ref.set(o);lastAdded=ref.id;st.innerHTML=`<div class="status ok">${esc(T('addedFor'))} <b>${esc(name)}</b>: ${esc(lineText(o))}. <button class="linkbtn" id="undo">${esc(T('undo'))}</button></div>`;sel.qty=1;$('qv').textContent=1;$('name').value='';store.set('name','')}
+  try{await ref.set(o);lastAdded=ref.id;st.innerHTML=`<div class="status ok">${esc(T('addedFor'))} <b>${esc(name)}</b>: ${esc(lineText(o))}. <button class="linkbtn" id="undo">${esc(T('undo'))}</button></div>`;sel.qty=1;$('qv').textContent=1;$('name').value='';$('note').value='';store.set('name','')}
   catch(e){st.innerHTML=`<div class="status err">${esc(T('couldNotSave'))} (${esc(e.code||'error')})</div>`}
   finally{$('add').disabled=!canWrite}
 };
@@ -383,6 +387,7 @@ function editor(l){const d=D(l.design);
     <label class="ef"><span>${esc(T('colour'))}</span><select name="colour">${opt(CFG.colours,l.colour,c=>T(c.id))}</select></label>
     <label class="ef"><span>${esc(T('size'))}</span><select name="size">${opt(CFG.sizes,l.size,x=>x)}</select></label>
     <label class="ef"><span>${esc(T('qty'))}</span><input type="number" name="qty" min="1" max="99" value="${l.qty}" inputmode="numeric"></label>
+    <label class="ef wide"><span>${esc(T('note'))}</span><input type="text" name="note" maxlength="200" value="${esc(l.note||'')}" placeholder="${esc(T('notePh'))}"></label>
     <p class="ederr" hidden></p>
     <div class="row wide"><button class="btn sm" type="submit">${esc(T('save'))}</button><button class="btn ghost sm" type="button" data-cancel>${esc(T('cancel'))}</button></div>
   </form>`}
@@ -390,7 +395,7 @@ function renderOrders(){ordersDirty=false;
   const q=$('q').value.trim().toLowerCase(),by=new Map();
   for(const o of orders){const k=o.name.toLowerCase();if(q&&!k.includes(q))continue;if(!by.has(k))by.set(k,{name:o.name,lines:[]});by.get(k).lines.push(o)}
   const ps=[...by.values()].sort((a,b)=>a.name.localeCompare(b.name));
-  $('people').innerHTML=ps.length?ps.map(p=>`<div class="person"><h3>${esc(p.name)}<span>${p.lines.reduce((a,l)=>a+l.qty,0)} ${esc(T('pcs'))}</span></h3>${p.lines.map(l=>`<div class="pl"><span class="dot" style="background:${C(l.colour).hex}"></span><span class="t">${esc(lineText(l))}</span>${canWrite?`<button class="btn ghost sm" data-edit="${esc(l.id)}">${esc(T('edit'))}</button><button class="btn ghost sm" data-del="${esc(l.id)}">${esc(T('del'))}</button>`:''}</div>${l.id===editing?editor(l):''}`).join('')}</div>`).join('')
+  $('people').innerHTML=ps.length?ps.map(p=>`<div class="person"><h3>${esc(p.name)}<span>${p.lines.reduce((a,l)=>a+l.qty,0)} ${esc(T('pcs'))}</span></h3>${p.lines.map(l=>`<div class="pl"><span class="dot" style="background:${C(l.colour).hex}"></span><span class="t">${esc(lineText(l))}${l.note?`<em class="onote">${esc(l.note)}</em>`:''}</span>${canWrite?`<button class="btn ghost sm" data-edit="${esc(l.id)}">${esc(T('edit'))}</button><button class="btn ghost sm" data-del="${esc(l.id)}">${esc(T('del'))}</button>`:''}</div>${l.id===editing?editor(l):''}`).join('')}</div>`).join('')
     :`<p class="note">${esc(orders.length?T('noMatch'):T('noOrders'))}</p>`;
 }
 $('q').oninput=()=>{editing=null;renderOrders()};
@@ -400,7 +405,7 @@ $('people').addEventListener('change',e=>{const f=e.target.closest('.ed');if(!f|
   [...ps.options].forEach(o=>o.disabled=!P(d,o.value).items.includes(e.target.value));if(ps.selectedOptions[0].disabled)ps.value=[...ps.options].find(o=>!o.disabled).value});
 $('people').addEventListener('submit',async e=>{const f=e.target.closest('.ed');if(!f)return;e.preventDefault();
   const l=orders.find(o=>o.id===f.dataset.ed);if(!l||!db)return;const F=n=>f.querySelector(`[name="${n}"]`),err=f.querySelector('.ederr');
-  const o=valid({name:F('name').value,design:l.design,item:F('item').value,version:l.version,place:F('place')?F('place').value:null,colour:F('colour').value,size:F('size').value,qty:F('qty').value,at:l.at});
+  const o=valid({name:F('name').value,design:l.design,item:F('item').value,version:l.version,place:F('place')?F('place').value:null,colour:F('colour').value,size:F('size').value,qty:F('qty').value,note:F('note').value,at:l.at});
   if(!o){err.textContent=T('nameFirst');err.hidden=false;return}
   const btn=f.querySelector('[type=submit]');btn.disabled=true;btn.textContent=T('saving');
   try{await db.doc('merchOrders/'+l.id).set(o);editing=null;renderOrders()}
@@ -466,7 +471,7 @@ $('zip').onclick=async()=>{
       if(cache[src])zip.file(root+'print-files/'+fname(g),cache[src]);else missing.push(fname(g))}
     zip.file(root+'Print_Order_Summary.pdf',summaryPdf(G,date));
     zip.file(root+'Print_Order_Summary.csv',csv([['Item','Design','Placement','Garment colour','Size','Qty','File'],...G.map(g=>[I(g.item).name,designText(g),placeText(g),C(g.colour).name,g.size,g.qty,fname(g)])]));
-    zip.file(root+'Orders_by_name.csv',csv([['Name','Item','Design','Placement','Colour','Size','Qty'],...[...orders].sort((a,b)=>a.name.localeCompare(b.name)).map(o=>[o.name,I(o.item).name,designText(o),placeText(o),C(o.colour).name,o.size,o.qty])]));
+    zip.file(root+'Orders_by_name.csv',csv([['Name','Item','Design','Placement','Colour','Size','Qty','Note'],...[...orders].sort((a,b)=>a.name.localeCompare(b.name)).map(o=>[o.name,I(o.item).name,designText(o),placeText(o),C(o.colour).name,o.size,o.qty,o.note||''])]));
     if(missing.length)zip.file(root+'MISSING_FILES.txt','These print files were not found:\n'+missing.join('\n'));
     const blob=await zip.generateAsync({type:'blob'}),url=URL.createObjectURL(blob),a=document.createElement('a');
     a.href=url;a.download=`Homenetmen_Print_Pack_${date}.zip`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
