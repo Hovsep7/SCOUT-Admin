@@ -125,6 +125,14 @@ input[type=text],input[type=search]{background:var(--card)}
 .gateerr{color:var(--red);font-weight:600;font-size:14px;margin:-4px 0 12px}
 .gatehome{display:inline-block;margin-top:14px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;min-height:32px;line-height:32px}
 .slide .tile,.preview .tile,.dcard .tile.art{box-shadow:none}
+.tile.mock img.nx{opacity:0;transition:opacity .45s ease}.tile.mock img.nx.on{opacity:1}
+.dimg{border:0;background:none;padding:0;display:block;width:100%;cursor:pointer;border-radius:12px}
+.dimg:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.sw{display:flex;justify-content:center;gap:12px;margin-top:6px}
+.sw button{position:relative;width:20px;height:20px;border-radius:50%;border:2px solid var(--bg);padding:0;box-shadow:0 0 0 1px rgba(20,24,38,.28);cursor:pointer}
+.sw button::after{content:'';position:absolute;inset:-10px}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--navy)}
+@media(prefers-reduced-motion:reduce){.tile.mock img.nx{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -211,8 +219,7 @@ const CFG={
     {id:'trchnakir',cover:'grey',mockups:{hoodie:['white','grey','navy','black','red']},name:'Trchnakir',file:'Trchnakir',items:['hoodie','jacket'],sides:[['Front','small, to the side'],['Back','centred']]},
     {id:'scoutagan',cover:'red',mockups:{hoodie:['white','grey','navy','black','red']},name:'Jerusalem – Scoutagan',file:'Jerusalem-Scoutagan',items:['hoodie','jacket'],sides:[['Front','small, to the side'],['Back','centred']]},
     {id:'arf',cover:'navy',mockups:{hoodie:['white','grey','navy','black','red']},name:'ARF',file:'ARF',items:['hoodie','jacket'],sides:[['Front','small, to the side'],['Back','centred']]},
-    {id:'artsakh',cover:'white',mockups:{hoodie:['white','grey','navy','black','red']},mockVersion:'simplified',name:'Artsakh',file:'Artsakh',items:['hoodie','jacket'],sides:[['Front','small, to the side'],['Back','centred']],
-     versions:[{id:'simplified',name:'Simplified',file:'Simplified'},{id:'detailed',name:'Detailed',file:'Detailed'},{id:'verydetailed',name:'Very detailed',file:'VeryDetailed'}]},
+    {id:'artsakh',cover:'white',mockups:{hoodie:['white','grey','navy','black','red']},name:'Artsakh',file:'Artsakh',items:['hoodie','jacket'],sides:[['Front','small, to the side'],['Back','centred']]},
     {id:'ararat',cover:'black',mockups:{hoodie:['white','grey','navy','black','red']},name:'Ararat – Partsratsir Partsratsur',file:'Ararat',items:['hoodie','jacket'],sides:[['Print','centred']],
      places:[{id:'front',name:'Front',print:'Front, centred',file:'Front',items:['hoodie']},{id:'back',name:'Back',print:'Back, centred',file:'Back',items:['hoodie','jacket']}]}
   ]
@@ -226,10 +233,10 @@ const V=(d,v)=>d.versions?.find(x=>x.id===v),P=(d,p)=>d.places?.find(x=>x.id===p
 const store={get(k,d){try{const v=localStorage.getItem('hmc_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('hmc_'+k,JSON.stringify(v))}catch(e){}}};
 const stem=(d,v)=>d.id+(d.versions?'-'+(v||d.versions[0].id):'');
 const mocks=(d,item,colour)=>d.mockups?.[item]?.includes(colour)&&(!d.mockVersion||sel.version===d.mockVersion)?[`mock/${d.id}-${colour}.jpg`]:[];
-const PNG_ART=['artsakh-simplified-back','artsakh-detailed-back','artsakh-verydetailed-back'];
+const PNG_ART=['artsakh-back'];
 const img=(d,v,i)=>{const k=`${stem(d,v)}-${i?'back':'front'}`;return `art/${k}.${PNG_ART.includes(k)?'png':'svg'}`};
 
-let db=null,canWrite=false,orders=[],cur=null,lastAdded=null,lastPk='';
+let db=null,canWrite=false,orders=[],cur=null,lastAdded=null,lastPk='',lastBase='';
 const step=n=>{const tr=$('track');if(tr)tr.scrollTo({left:Math.max(0,Math.round(tr.scrollLeft/tr.clientWidth)+n)*tr.clientWidth,behavior:'smooth'})};
 const sel={design:null,item:'hoodie',version:null,place:null,colour:'black',size:'M',qty:1};
 $('name').value=store.get('name','');
@@ -244,16 +251,33 @@ $('nav').onclick=e=>{const b=e.target.closest('button');if(b){show(b.dataset.v);
 
 /* ---- design grid ---- */
 const CYCLE=['black','navy','red','grey','white'],coverCol={};
+/* Cross-fade a mockup tile to a new image: the new picture fades in on top, then the old one is removed. */
+const xfade=(tile,src)=>{if(!tile)return;const imgs=tile.querySelectorAll('img'),top=imgs[imgs.length-1];if(top&&top.getAttribute('src')===src)return;
+  const n=new Image();n.className='nx';n.alt=top?top.alt:'';n.src=src;tile.appendChild(n);
+  const go=()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add('on')));setTimeout(()=>tile.querySelectorAll('img').forEach(x=>{if(x!==n)x.remove()}),500)};
+  if(n.complete)go();else{n.onload=go;n.onerror=()=>n.remove()}};
 const cover=(d,i)=>{const m=d.mockups?.hoodie;let c=m&&m.includes(d.cover)?d.cover:null;if(m&&!c)for(let k=0;k<CYCLE.length;k++){const x=CYCLE[(i+k)%CYCLE.length];if(m.includes(x)){c=x;break}}coverCol[d.id]=c;
   return c?`<span class="tile mock wide"><img src="mock/${d.id}-${c}-s.jpg" alt="${esc(d.name)}" loading="lazy"></span>`
   :`<span class="tile wide art">${d.sides.map((s,i)=>`<img src="${img(d,null,i)}" alt="${esc(d.name)} ${esc(s[0])}" loading="lazy">`).join('')}</span>`};
-$('grid').innerHTML=CFG.designs.map((d,i)=>`<button class="dcard" data-d="${d.id}" aria-label="${esc(d.name)}">${cover(d,i)}</button>`).join('');
-$('grid').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;open(b.dataset.d)};
+$('grid').innerHTML=CFG.designs.map((d,i)=>{const cv=cover(d,i),m=d.mockups?.hoodie||[],cols=CFG.colours.filter(c=>m.includes(c.id));
+  return `<div class="dcard" data-card="${d.id}"><button class="dimg" data-d="${d.id}" aria-label="${esc(d.name)}">${cv}</button>${cols.length>1?`<div class="sw">${cols.map(c=>`<button data-sw="${c.id}" aria-label="${esc(c.name)}" aria-pressed="${c.id===coverCol[d.id]}" style="background:${c.hex}"></button>`).join('')}</div>`:''}</div>`}).join('');
+const cardSet=(id,c)=>{const card=document.querySelector(`[data-card="${id}"]`);if(!card||!c)return;coverCol[id]=c;
+  xfade(card.querySelector('.tile.mock'),`mock/${id}-${c}-s.jpg`);card.querySelectorAll('[data-sw]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sw===c))};
+$('grid').onclick=e=>{const w=e.target.closest('[data-sw]');if(w){cardSet(w.closest('[data-card]').dataset.card,w.dataset.sw);return}const b=e.target.closest('[data-d]');if(b)open(b.dataset.d)};
+/* Colour flip: on a computer, hovering a card cycles it through its colours. */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.querySelectorAll('[data-card]').forEach(card=>{let t=null;const id=card.dataset.card,d=D(id),m=(d.mockups?.hoodie||[]).filter(c=>C(c)),cols=CFG.colours.map(c=>c.id).filter(c=>m.includes(c));
+    if(cols.length<2)return;
+    card.addEventListener('mouseenter',()=>{cols.forEach(c=>{const i=new Image();i.src=`mock/${id}-${c}-s.jpg`});
+      t=setInterval(()=>{const k=cols.indexOf(coverCol[id]);cardSet(id,cols[(k+1)%cols.length])},1100)});
+    card.addEventListener('mouseleave',()=>{clearInterval(t);t=null});
+  });
+}
 function open(id){
   const d=D(id);cur=d;sel.design=id;sel.version=d.versions?d.versions[0].id:null;sel.place=d.places?d.places[0].id:null;sel.qty=1;
-  if(!d.items.includes(sel.item))sel.item=d.items[0];
+  sel.item=d.items[0];
   if(coverCol[id])sel.colour=coverCol[id];
-  $('addst').innerHTML='';lastPk='';renderDetail();show('detail');window.scrollTo({top:0});
+  $('addst').innerHTML='';lastPk='';lastBase='';renderDetail();show('detail');window.scrollTo({top:0});
 }
 $('back').onclick=()=>show('designs');
 $('preview').addEventListener('click',e=>{const a=e.target.closest('[data-step]');if(a){step(+a.dataset.step);return}const b=e.target.closest('.zbtn');if(!b)return;$('zimg').src=b.dataset.z;$('zimg').alt=b.dataset.l;$('zlab').textContent='Tap to zoom';$('zarea').classList.remove('big');$('zoom').hidden=false;$('zclose').focus()});
@@ -270,8 +294,9 @@ const segs=(list,key,lab,dis=()=>false,extra=()=>'')=>list.map(x=>`<button data-
 function renderDetail(){
   fix();const d=cur;
   $('dname').textContent=d.name;
-  const pk=[d.id,sel.version,sel.place,sel.item,sel.colour].join('|');
-  if(pk!==lastPk){lastPk=pk;
+  const base=[d.id,sel.version,sel.place,sel.item].join('|'),pk=base+'|'+sel.colour,nm=mocks(d,sel.item,sel.colour)[0],mt=$('preview').querySelector('.tile.mock');
+  if(pk!==lastPk&&base===lastBase&&nm&&mt){lastPk=pk;xfade(mt,nm);mt.closest('.zbtn').dataset.z=nm}
+  else if(pk!==lastPk){lastPk=pk;lastBase=base;
     const zoomOf=i=>img(d,sel.version,i);
     let ms=mocks(d,sel.item,sel.colour).map(src=>({src,z:src,lab:'',mock:1}));
     const sl=[...ms,
