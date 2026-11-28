@@ -184,7 +184,7 @@ input[type=text],input[type=search]{background:var(--card)}
         <div class="field" id="fplace"><span class="lab" data-t="placement">Print placement</span><div class="seg" id="places"></div></div>
         <div class="field"><span class="lab" data-t="colour">Colour</span><div class="seg" id="colours"></div></div>
         <div class="field"><span class="lab" data-t="size">Size</span><div class="seg sizes" id="sizes"></div></div>
-        <div class="field"><label class="lab" for="note"><span data-t="note">Note</span> <small class="opt" data-t="optional">(optional)</small></label><input type="text" id="note" maxlength="200" autocomplete="off" placeholder="e.g. for her son, age 12" data-tp="notePh"></div>
+        <div class="field"><label class="lab" for="note"><span data-t="note">Note</span> <small class="opt" data-t="optional">(optional)</small></label><input type="text" id="note" maxlength="200" autocomplete="off"></div>
         <div class="field"><span class="lab" data-t="qty">Quantity</span>
           <div class="row"><div class="qty"><button id="qm" aria-label="One less" data-ta="less">−</button><output id="qv">1</output><button id="qp" aria-label="One more" data-ta="more">+</button></div>
           <button class="btn" id="add" data-t="add">Add to order</button></div></div>
@@ -249,7 +249,7 @@ const STR={en:{org:'Homenetmen Jerusalem',merch:'Merch',home:'‹ Home',designs:
   gateTitle:'Merch orders',gateSub:'Enter the password to continue',password:'Password',gateErr:'Wrong password. Try again.',enter:'Enter',
   hoodie:'Hoodie',jacket:'Jacket',white:'White',grey:'Grey',navy:'Navy blue',black:'Black',red:'Red',Front:'Front',Back:'Back',Print:'Print',design:'Design',
   addedFor:'Added for',undo:'Undo',removed:'Removed.',nameFirst:'Write the person’s name first.',cantSave:'Orders can’t be saved right now.',couldNotSave:'Could not save. Try again.',
-  note:'Note',optional:'(optional)',notePh:'e.g. for her son, age 12',del:'Delete',edit:'Edit',save:'Save',cancel:'Cancel',saving:'Saving…',tapAgain:'Tap again',failed:'Failed',pcs:'pcs',noMatch:'No one matches that name.',noOrders:'No orders yet. Open a design to add the first one.',noOrdersShort:'No orders yet.',
+  note:'Note',optional:'(optional)',del:'Delete',edit:'Edit',save:'Save',cancel:'Cancel',saving:'Saving…',tapAgain:'Tap again',failed:'Failed',pcs:'pcs',noMatch:'No one matches that name.',noOrders:'No orders yet. Open a design to add the first one.',noOrdersShort:'No orders yet.',
   copied:'Summary copied.',copyBlocked:'Copy was blocked.',building:'Building the print pack…',saved:'Print pack saved: {n} print files.',missing:'{m} missing (see MISSING_FILES.txt).',
   zipFail:'Could not build the print pack. Try again.',connErr:'Can’t connect to the order database. Check the internet connection and reload.',
   dbSlow:'Orders can’t be reached yet. They will appear when the connection returns.',dbFail:'Orders could not be loaded.'}};
@@ -387,7 +387,7 @@ function editor(l){const d=D(l.design);
     <label class="ef"><span>${esc(T('colour'))}</span><select name="colour">${opt(CFG.colours,l.colour,c=>T(c.id))}</select></label>
     <label class="ef"><span>${esc(T('size'))}</span><select name="size">${opt(CFG.sizes,l.size,x=>x)}</select></label>
     <label class="ef"><span>${esc(T('qty'))}</span><input type="number" name="qty" min="1" max="99" value="${l.qty}" inputmode="numeric"></label>
-    <label class="ef wide"><span>${esc(T('note'))}</span><input type="text" name="note" maxlength="200" value="${esc(l.note||'')}" placeholder="${esc(T('notePh'))}"></label>
+    <label class="ef wide"><span>${esc(T('note'))}</span><input type="text" name="note" maxlength="200" value="${esc(l.note||'')}"></label>
     <p class="ederr" hidden></p>
     <div class="row wide"><button class="btn sm" type="submit">${esc(T('save'))}</button><button class="btn ghost sm" type="button" data-cancel>${esc(T('cancel'))}</button></div>
   </form>`}
