@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Homenetmen Jerusalem | Merch</title>
 <link rel="icon" href="../favicon-32.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Noto+Sans+Armenian:wdth,wght@62.5..100,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: the order table at a scout event — quick, clear, hard to get wrong.
    IDEA: a printer's proof sheet: each design shown as it will print, then ticked off by size and colour.
@@ -14,7 +14,7 @@
    LAYOUT: tabs on top; design grid → design page with the choices in one column; orders and summary as clean tables. */
 :root,:root[data-theme]{color-scheme:light;--bg:#dcdbe1;--card:#ffffff;--ink:#141826;--mute:#5b6072;--panel:#efeef2;--line:#d3d2da;--red:#d22630;--navy:#17224a;--blue:#2f6db5;--gold:#e9952b}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,'Noto Sans Armenian',system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(16px,3.5vw,40px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
 h1,h2{font-stretch:72%;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,5.5vw,48px)}h2{font-size:clamp(28px,4vw,40px)}
@@ -139,12 +139,16 @@ input[type=text],input[type=search]{background:var(--card)}
 .lang button[aria-pressed=true]{background:#fff;color:var(--navy)}
 .lang.gl{border-color:var(--line);margin:0 auto 14px}.lang.gl button{color:var(--mute)}.lang.gl button[aria-pressed=true]{background:var(--navy);color:#fff}
 .hero h1 .acc{color:var(--gold);font-weight:600}
+.pl .btn.sm{min-height:38px;padding:0 12px}
+.ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:12px;margin:2px 0 8px;background:var(--panel);border-radius:12px}
+.ed .wide{grid-column:1/-1}.ef{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.ef input,.ef select{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;min-height:44px;width:100%}
+.ederr{grid-column:1/-1;color:var(--red);font-weight:600;margin:0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div id="gate" class="gate" hidden><div class="gatewrap"><img src="logo.svg" alt="Homenetmen" class="gatelogo"><form id="gateForm" class="gatecard" autocomplete="off">
-  <div class="lang gl"><button data-lang="hy">ՀԱՅ</button><button data-lang="en">EN</button></div>
   <h2 data-t="gateTitle">Merch orders</h2>
   <p class="note" data-t="gateSub">Enter the password to continue</p>
   <input type="password" id="gatePass" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Password" aria-label="Password" data-tp="password">
@@ -153,7 +157,7 @@ input[type=text],input[type=search]{background:var(--card)}
   <a class="gatehome" href="../" data-t="home">‹ Home</a>
 </form></div></div>
 <header class="band hero"><div class="wrap">
-    <div class="toprow"><a class="home" href="../" data-t="home">‹ Home</a><div class="lang"><button data-lang="hy">ՀԱՅ</button><button data-lang="en">EN</button></div></div>
+    <div class="toprow"><a class="home" href="../" data-t="home">‹ Home</a></div>
   <div class="titlerow"><img class="logo" src="logo.svg" alt="Homenetmen"><h1><span data-t="org">Homenetmen Jerusalem</span> <span class="acc">| <span data-t="merch">Merch</span></span></h1></div>
   <nav id="nav"><button data-v="designs" aria-current="true" data-t="designs">Designs</button><button data-v="orders" aria-current="false"><span data-t="orders">Orders</span> <span id="ncount"></span></button><button data-v="summary" aria-current="false" data-t="summary">Summary &amp; print</button></nav>
   <p class="note" id="access" hidden></p>
@@ -234,27 +238,18 @@ const CFG={
 /* ============================================================================ */
 
 const $=id=>document.getElementById(id);
-/* ---- language: Armenian by default, shared with Scout Admin's setting ---- */
+/* ---- interface text ---- */
 const STR={en:{org:'Homenetmen Jerusalem',merch:'Merch',home:'‹ Home',designs:'Designs',orders:'Orders',summary:'Summary & print',allDesigns:'← All designs',
   name:'Name',fullName:'Full name',item:'Item',version:'Version',placement:'Print placement',colour:'Colour',size:'Size',qty:'Quantity',less:'One less',more:'One more',add:'Add to order',
   search:'Search by name',zip:'Download print pack (.zip)',copySum:'Copy summary',close:'Close',tapZoom:'Tap to zoom',
   gateTitle:'Merch orders',gateSub:'Enter the password to continue',password:'Password',gateErr:'Wrong password. Try again.',enter:'Enter',
   hoodie:'Hoodie',jacket:'Jacket',white:'White',grey:'Grey',navy:'Navy blue',black:'Black',red:'Red',Front:'Front',Back:'Back',Print:'Print',design:'Design',
   addedFor:'Added for',undo:'Undo',removed:'Removed.',nameFirst:'Write the person’s name first.',cantSave:'Orders can’t be saved right now.',couldNotSave:'Could not save. Try again.',
-  del:'Delete',tapAgain:'Tap again',failed:'Failed',pcs:'pcs',noMatch:'No one matches that name.',noOrders:'No orders yet. Open a design to add the first one.',noOrdersShort:'No orders yet.',
+  del:'Delete',edit:'Edit',save:'Save',cancel:'Cancel',saving:'Saving…',tapAgain:'Tap again',failed:'Failed',pcs:'pcs',noMatch:'No one matches that name.',noOrders:'No orders yet. Open a design to add the first one.',noOrdersShort:'No orders yet.',
   copied:'Summary copied.',copyBlocked:'Copy was blocked.',building:'Building the print pack…',saved:'Print pack saved: {n} print files.',missing:'{m} missing (see MISSING_FILES.txt).',
   zipFail:'Could not build the print pack. Try again.',connErr:'Can’t connect to the order database. Check the internet connection and reload.',
-  dbSlow:'Orders can’t be reached yet. They will appear when the connection returns.',dbFail:'Orders could not be loaded.'},hy:{org:'Հ.Մ.Ը.Մ. Երուսաղէմ',merch:'Ապրանքներ',home:'‹ Գլխաւոր',designs:'Տիպարներ',orders:'Ապսպրանքներ',summary:'Ամփոփում եւ տպագրութիւն',allDesigns:'← Բոլոր տիպարները',
-  name:'Անուն',fullName:'Անուն մականուն',item:'Տեսակ',version:'Տարբերակ',placement:'Տպագրութեան տեղը',colour:'Գոյն',size:'Չափ',qty:'Քանակ',less:'Մէկ պակաս',more:'Մէկ աւելի',add:'Աւելցնել ապսպրանքին',
-  search:'Փնտռել անունով',zip:'Ներբեռնել տպագրութեան նիշքերը (.zip)',copySum:'Պատճէնել ամփոփումը',close:'Փակել',tapZoom:'Հպէ՝ մեծցնելու համար',
-  gateTitle:'Ապրանքներու ապսպրանքներ',gateSub:'Մուտքագրէ գաղտնաբառը շարունակելու համար',password:'Գաղտնաբառ…',gateErr:'Սխալ գաղտնաբառ։ Փորձէ դարձեալ։',enter:'Մուտք',
-  hoodie:'Հուտի',jacket:'Բաճկոն',white:'Ճերմակ',grey:'Մոխրագոյն',navy:'Մուգ կապոյտ',black:'Սեւ',red:'Կարմիր',Front:'Առջեւ',Back:'Ետեւ',Print:'Տպագրութիւն',design:'Տիպար',
-  addedFor:'Աւելցուեցաւ՝',undo:'Ետ առնել',removed:'Ջնջուեցաւ։',nameFirst:'Նախ գրէ անձին անունը։',cantSave:'Ապսպրանքները այժմ չեն կրնար պահուիլ։',couldNotSave:'Չյաջողեցաւ պահել։ Փորձէ դարձեալ։',
-  del:'Ջնջել',tapAgain:'Կրկին հպէ',failed:'Ձախողեցաւ',pcs:'հատ',noMatch:'Ոչ մէկ անուն կը համապատասխանէ։',noOrders:'Դեռ ապսպրանք չկայ։ Բաց տիպար մը՝ առաջինը աւելցնելու համար։',noOrdersShort:'Դեռ ապսպրանք չկայ։',
-  copied:'Ամփոփումը պատճէնուեցաւ։',copyBlocked:'Պատճէնումը արգիլուեցաւ։',building:'Տպագրութեան նիշքերը կը պատրաստուին…',saved:'Պատրաստ է՝ {n} տպագրութեան նիշք։',missing:'{m} նիշք կը պակսի (տե՛ս MISSING_FILES.txt)։',
-  zipFail:'Չյաջողեցաւ պատրաստել։ Փորձէ դարձեալ։',connErr:'Կապ չկայ տուեալներու շտեմարանին հետ։ Ստուգէ համացանցը եւ վերբեռնէ էջը։',
-  dbSlow:'Ապսպրանքները դեռ չեն բեռնուած։ Պիտի երեւին երբ կապը վերադառնայ։',dbFail:'Ապսպրանքները չբեռնուեցան։'}};
-let LANG='hy';try{LANG=localStorage.getItem('araratian_lang')||'hy'}catch(e){}if(!STR[LANG])LANG='hy';
+  dbSlow:'Orders can’t be reached yet. They will appear when the connection returns.',dbFail:'Orders could not be loaded.'}};
+const LANG='en';
 const T=k=>STR[LANG][k]??STR.en[k]??k;
 const applyLang=()=>{document.documentElement.lang=LANG;
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
@@ -377,15 +372,42 @@ $('add').onclick=async()=>{
 $('addst').addEventListener('click',async e=>{if(e.target.id!=='undo'||!lastAdded)return;try{await db.doc('merchOrders/'+lastAdded).delete();lastAdded=null;$('addst').innerHTML=`<div class="status">${esc(T('removed'))}</div>`}catch(err){}});
 
 /* ---- orders by person ---- */
-function renderOrders(){
+let editing=null,ordersDirty=false;
+const opt=(list,val,lab)=>list.map(x=>{const v=x.id??x;return `<option value="${esc(v)}" ${v===val?'selected':''}>${esc(lab(x))}</option>`}).join('');
+/* Inline editor for one order line: name, item, placement (Ararat), colour, size, quantity. */
+function editor(l){const d=D(l.design);
+  return `<form class="ed" data-ed="${esc(l.id)}">
+    <label class="ef wide"><span>${esc(T('name'))}</span><input type="text" name="name" maxlength="80" value="${esc(l.name)}" list="names" required></label>
+    <label class="ef"><span>${esc(T('item'))}</span><select name="item">${opt(CFG.items.filter(i=>d.items.includes(i.id)),l.item,i=>T(i.id))}</select></label>
+    ${d.places?`<label class="ef"><span>${esc(T('placement'))}</span><select name="place">${opt(d.places,l.place,p=>T(p.name))}</select></label>`:''}
+    <label class="ef"><span>${esc(T('colour'))}</span><select name="colour">${opt(CFG.colours,l.colour,c=>T(c.id))}</select></label>
+    <label class="ef"><span>${esc(T('size'))}</span><select name="size">${opt(CFG.sizes,l.size,x=>x)}</select></label>
+    <label class="ef"><span>${esc(T('qty'))}</span><input type="number" name="qty" min="1" max="99" value="${l.qty}" inputmode="numeric"></label>
+    <p class="ederr" hidden></p>
+    <div class="row wide"><button class="btn sm" type="submit">${esc(T('save'))}</button><button class="btn ghost sm" type="button" data-cancel>${esc(T('cancel'))}</button></div>
+  </form>`}
+function renderOrders(){ordersDirty=false;
   const q=$('q').value.trim().toLowerCase(),by=new Map();
   for(const o of orders){const k=o.name.toLowerCase();if(q&&!k.includes(q))continue;if(!by.has(k))by.set(k,{name:o.name,lines:[]});by.get(k).lines.push(o)}
   const ps=[...by.values()].sort((a,b)=>a.name.localeCompare(b.name));
-  $('people').innerHTML=ps.length?ps.map(p=>`<div class="person"><h3>${esc(p.name)}<span>${p.lines.reduce((a,l)=>a+l.qty,0)} ${esc(T('pcs'))}</span></h3>${p.lines.map(l=>`<div class="pl"><span class="dot" style="background:${C(l.colour).hex}"></span><span class="t">${esc(lineText(l))}</span>${canWrite?`<button class="btn ghost sm" data-del="${esc(l.id)}">${esc(T('del'))}</button>`:''}</div>`).join('')}</div>`).join('')
+  $('people').innerHTML=ps.length?ps.map(p=>`<div class="person"><h3>${esc(p.name)}<span>${p.lines.reduce((a,l)=>a+l.qty,0)} ${esc(T('pcs'))}</span></h3>${p.lines.map(l=>`<div class="pl"><span class="dot" style="background:${C(l.colour).hex}"></span><span class="t">${esc(lineText(l))}</span>${canWrite?`<button class="btn ghost sm" data-edit="${esc(l.id)}">${esc(T('edit'))}</button><button class="btn ghost sm" data-del="${esc(l.id)}">${esc(T('del'))}</button>`:''}</div>${l.id===editing?editor(l):''}`).join('')}</div>`).join('')
     :`<p class="note">${esc(orders.length?T('noMatch'):T('noOrders'))}</p>`;
 }
-$('q').oninput=renderOrders;
+$('q').oninput=()=>{editing=null;renderOrders()};
+$('people').addEventListener('change',e=>{const f=e.target.closest('.ed');if(!f||e.target.name!=='item')return;
+  /* keep Ararat's placement valid for the chosen item (front is hoodie only) */
+  const d=D(orders.find(o=>o.id===f.dataset.ed)?.design),ps=f.querySelector('[name="place"]');if(!d?.places||!ps)return;
+  [...ps.options].forEach(o=>o.disabled=!P(d,o.value).items.includes(e.target.value));if(ps.selectedOptions[0].disabled)ps.value=[...ps.options].find(o=>!o.disabled).value});
+$('people').addEventListener('submit',async e=>{const f=e.target.closest('.ed');if(!f)return;e.preventDefault();
+  const l=orders.find(o=>o.id===f.dataset.ed);if(!l||!db)return;const F=n=>f.querySelector(`[name="${n}"]`),err=f.querySelector('.ederr');
+  const o=valid({name:F('name').value,design:l.design,item:F('item').value,version:l.version,place:F('place')?F('place').value:null,colour:F('colour').value,size:F('size').value,qty:F('qty').value,at:l.at});
+  if(!o){err.textContent=T('nameFirst');err.hidden=false;return}
+  const btn=f.querySelector('[type=submit]');btn.disabled=true;btn.textContent=T('saving');
+  try{await db.doc('merchOrders/'+l.id).set(o);editing=null;renderOrders()}
+  catch(x){btn.disabled=false;btn.textContent=T('save');err.textContent=T('couldNotSave');err.hidden=false}});
 $('people').addEventListener('click',async e=>{
+  const ed=e.target.closest('[data-edit]');if(ed){editing=ed.dataset.edit===editing?null:ed.dataset.edit;renderOrders();const f=document.querySelector('.ed');if(f)f.querySelector('select,input').focus();return}
+  if(e.target.closest('[data-cancel]')){editing=null;renderOrders();return}
   const b=e.target.closest('[data-del]');if(!b||!db)return;
   if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent=T('tapAgain');setTimeout(()=>{if(b.isConnected){b.dataset.arm='';b.textContent=T('del')}},3500);return}
   b.disabled=true;try{await db.doc('merchOrders/'+b.dataset.del).delete()}catch(err){b.disabled=false;b.textContent=T('failed')}
@@ -455,8 +477,6 @@ $('zip').onclick=async()=>{
 
 /* ---- connect ---- */
 applyLang();
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;LANG=b.dataset.lang;try{localStorage.setItem('araratian_lang',LANG)}catch(err){}
-  applyLang();if(!$('v-detail').hidden){lastPk='';lastBase='';renderDetail()}if(!$('v-orders').hidden)renderOrders();if(!$('v-summary').hidden)renderSummary()});
 show('designs');
 const connect=async()=>{
   try{
@@ -472,7 +492,7 @@ const connect=async()=>{
     orders=s.docs.map(x=>{const o=valid(x.data());return o&&{...o,id:x.id}}).filter(Boolean);
     $('names').innerHTML=[...new Map(orders.map(o=>[o.name.toLowerCase(),o.name])).values()].sort((a,b)=>a.localeCompare(b)).map(n=>`<option value="${esc(n)}"></option>`).join('');
     $('ncount').textContent=orders.length?`(${orders.reduce((a,o)=>a+o.qty,0)})`:'';
-    if(!$('v-orders').hidden)renderOrders();if(!$('v-summary').hidden)renderSummary();
+    if(!$('v-orders').hidden){if(editing)ordersDirty=true;else renderOrders()}if(!$('v-summary').hidden)renderSummary();
   },e=>{clearTimeout(t);$('dbnote').textContent=T('dbFail')+' ('+e.code+')'});
 };
 /* Password screen: a speed bump like Scout Admin's, not real security (the database rules are the real access control). */
