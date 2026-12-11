@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ո՞Վ ԸՍԱՒ</title>
+<link rel="icon" href="../favicon-32.png">
+<meta name="theme-color" content="#0C3953">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800;900&family=Noto+Serif+Armenian:wght@600;700&family=Archivo:wdth,wght@62..125,500..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+html,body{background:var(--navy);color:#fff;overscroll-behavior:none}
+body{min-height:100dvh;display:flex;flex-direction:column}
+.stripe{height:6px;flex:none;background:linear-gradient(90deg,var(--red) 0 33.4%,var(--blue) 0 66.7%,var(--gold) 0)}
+.v{display:none;flex:1;flex-direction:column;padding:20px 18px calc(20px + env(safe-area-inset-bottom));transition:background .3s}
+.v.on{display:flex}
+.center{align-items:center;justify-content:center;text-align:center}
+h1{margin:0;font:900 44px/1 var(--sans)}
+h1 small{display:block;font:700 13px/1 var(--latin);letter-spacing:.3em;opacity:.55;margin-top:8px}
+label{display:block;font-weight:700;margin:22px 0 8px;font-size:15px;opacity:.85}
+input{font:700 22px/1.2 var(--sans);width:100%;padding:14px 16px;border-radius:16px;border:0;background:#fff;color:var(--ink);text-align:center}
+input:focus{outline:3px solid var(--gold)}
+.go{font:900 22px/1 var(--sans);width:100%;padding:18px;border:0;border-radius:16px;background:var(--red);color:#fff;margin-top:22px;cursor:pointer}
+.go:disabled{opacity:.5}
+.err{color:#ffb3b3;font-weight:700;min-height:1.4em;margin-top:10px}
+.form{width:min(380px,100%);margin:0 auto}
+.avpick{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:22px}
+.av{width:150px;aspect-ratio:1;background:rgba(255,255,255,.1);border-radius:50%;padding:12px}
+.av svg{width:100%;height:100%;display:block}
+.av.big{width:180px}
+.av.spin{animation:wob .45s ease}
+@keyframes wob{0%{transform:scale(.7) rotate(-12deg)}60%{transform:scale(1.08) rotate(6deg)}100%{transform:none}}
+.reroll{font:800 16px/1 var(--sans);border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:10px 18px;cursor:pointer}
+.me{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.me .mini{width:40px}.me .mini svg{width:100%;display:block}
+.me .pts{margin-left:auto;font:900 18px/1 var(--latin);background:rgba(255,255,255,.12);padding:8px 12px;border-radius:999px}
+.big-t{font:900 34px/1.15 var(--sans);margin:18px 0 8px}
+.sub{opacity:.75;font-size:18px;max-width:320px}
+.qtext{font:700 19px/1.35 var(--serif);margin:16px 0 6px;text-align:center}
+.qtext::before{content:"«";color:var(--gold)}.qtext::after{content:"»";color:var(--gold)}
+.tbar{height:8px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;margin:10px 0 14px;flex:none}
+.tbar i{display:block;height:100%;background:#fff;width:100%;transform-origin:left;transition:transform .2s linear}
+.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px;min-height:280px}
+.ob{border:0;border-radius:20px;color:#fff;font:800 22px/1.15 var(--sans);padding:14px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;overflow-wrap:anywhere;transition:transform .1s}
+.ob:active{transform:scale(.96)}
+.ob .s{font-size:26px;opacity:.85}
+.chosen{border-radius:20px;padding:16px 22px;font:800 24px/1.2 var(--sans);margin:18px 0}
+.res.ok{background:var(--green)}.res.bad{background:var(--red)}.res.late{background:#4a5560}
+.res .icon{font-size:80px;line-height:1}
+.res .pts{font:900 46px/1 var(--latin);margin:10px 0;background:rgba(0,0,0,.18);padding:10px 22px;border-radius:999px}
+.rank{font:900 64px/1 var(--latin);margin:10px 0}
+.foot{margin-top:auto;padding-top:20px;font-size:14px;opacity:.6;text-align:center}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+
+<!-- room code -->
+<section class="v center" id="vCode">
+  <form class="form" id="codeForm" autocomplete="off">
+    <h1>Ո՞Վ ԸՍԱՒ<small>WHO SAID IT?</small></h1>
+    <label for="codeIn">Սենեակին թիւը</label>
+    <input id="codeIn" inputmode="numeric" maxlength="4" placeholder="0000">
+    <button class="go">Մտիր →</button>
+    <div class="err" id="codeErr"></div>
+  </form>
+</section>
+
+<!-- name + avatar -->
+<section class="v center" id="vJoin">
+  <form class="form" id="joinForm" autocomplete="off">
+    <h1>Ո՞Վ ԸՍԱՒ<small>WHO SAID IT?</small></h1>
+    <div class="avpick"><div class="av big" id="avPrev"></div><button type="button" class="reroll" id="reroll">🎲 Ուրիշ դէմք</button></div>
+    <label for="nameIn">Անունդ</label>
+    <input id="nameIn" maxlength="16" placeholder="Անունդ գրէ" autocapitalize="words">
+    <button class="go" id="joinBtn">Խաղալ →</button>
+    <div class="err" id="joinErr"></div>
+  </form>
+</section>
+
+<!-- in-game views share a header -->
+<section class="v" id="vGame">
+  <div class="me"><span class="mini" id="meAv"></span><span id="meName"></span><span class="pts" id="mePts">0</span></div>
+  <div id="stage" style="flex:1;display:flex;flex-direction:column"></div>
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="common.js"></script>
+<script>
+(function(){
+"use strict";
+const {avatarSVG, esc, OPT, ROOMS} = WS;
+const $ = id => document.getElementById(id);
+const KEY = "whosaid_player";
+let db, uid, code = null, room = null, me = null, players = {}, unsubs = [], joined = false;
+let av = Math.random().toString(36).slice(2);
+let qSeenAt = {}, picked = {}, buzzed = {};
+let tInt = null, wake = null;
+
+function view(id){ document.querySelectorAll(".v").forEach(v=>v.classList.toggle("on", v.id===id)); }
+function saved(){ try{ return JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ return {}; } }
+function save(o){ try{ localStorage.setItem(KEY, JSON.stringify(Object.assign(saved(), o))); }catch(e){} }
+function ord(n){ return n + (n===1 ? "-ին" : "-րդ"); }
+function stage(html, cls){ const s = $("stage"); s.className = ""; s.style.cssText = "flex:1;display:flex;flex-direction:column"; s.innerHTML = html;
+  const g = $("vGame"); g.className = "v on" + (cls ? " "+cls : ""); }
+async function keepAwake(){ try{ if("wakeLock" in navigator && !wake){ wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", ()=>wake=null); } }catch(e){} }
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible" && joined) keepAwake(); });
+
+/* ---------- entry ---------- */
+function askCode(msg){
+  detach(); joined = false; view("vCode"); $("codeErr").textContent = msg || "";
+  $("codeIn").value = ""; setTimeout(()=>$("codeIn").focus(), 50);
+}
+$("codeForm").onsubmit = e=>{ e.preventDefault(); const c = $("codeIn").value.replace(/\D/g,""); if(c.length===4) openRoom(c); else $("codeErr").textContent = "Չորս թիւ գրէ"; };
+
+async function openRoom(c){
+  let snap;
+  try{ snap = await db.collection(ROOMS).doc(c).get(); }catch(e){ return askCode("Կապ չկայ: " + (e.code||"")); }
+  if(!snap.exists || snap.data().state==="end") return askCode("Այս սենեակը գոյութիւն չունի");
+  code = c;
+  history.replaceState(null, "", "?r=" + c);
+  const mine = await db.collection(ROOMS).doc(c).collection("players").doc(uid).get().catch(()=>null);
+  if(mine && mine.exists){ save({code:c}); return enter(); }
+  showJoin();
+}
+function showJoin(msg){
+  detach(); joined = false; view("vJoin");
+  const s = saved(); if(s.av) av = s.av; if(s.name && !$("nameIn").value) $("nameIn").value = s.name;
+  $("avPrev").innerHTML = avatarSVG(av);
+  $("joinErr").textContent = msg || ""; $("joinBtn").disabled = false;
+}
+$("reroll").onclick = ()=>{
+  av = Math.random().toString(36).slice(2);
+  const p = $("avPrev"); p.innerHTML = avatarSVG(av); p.classList.remove("spin"); void p.offsetWidth; p.classList.add("spin");
+  if(navigator.vibrate) navigator.vibrate(15);
+};
+$("joinForm").onsubmit = async e=>{
+  e.preventDefault();
+  const name = $("nameIn").value.replace(/\s+/g," ").trim();
+  if(!name){ $("joinErr").textContent = "Անունդ գրէ 🙂"; $("nameIn").focus(); return; }
+  $("joinBtn").disabled = true;
+  try{
+    await db.collection(ROOMS).doc(code).collection("players").doc(uid).set({name, av, score:0, streak:0, joined: Date.now()});
+    save({code, name, av}); keepAwake(); enter();
+  }catch(err){ $("joinErr").textContent = "Չյաջողեցաւ: " + (err.code||err.message); $("joinBtn").disabled = false; }
+};
+
+/* ---------- live game ---------- */
+function detach(){ unsubs.forEach(u=>u()); unsubs = []; clearInterval(tInt); }
+function enter(){
+  detach(); joined = true; view("vGame");
+  try{ picked = JSON.parse(sessionStorage.getItem("ws_picked_"+code)||"{}"); }catch(e){ picked = {}; }
+  const r = db.collection(ROOMS).doc(code);
+  let gotMe = false;
+  unsubs.push(r.onSnapshot(s=>{
+    if(!s.exists){ save({code:null}); return askCode("Խաղը վերջացաւ"); }
+    room = s.data(); draw();
+  }));
+  unsubs.push(r.collection("players").doc(uid).onSnapshot(s=>{
+    if(!s.exists){ if(gotMe) return showJoin("Խաղէն հանուեցար — կրնաս նորէն միանալ"); return; }
+    gotMe = true; me = s.data();
+    $("meAv").innerHTML = avatarSVG(me.av); $("meName").textContent = me.name; $("mePts").textContent = me.score||0;
+    if(room && (room.state==="reveal"||room.state==="board"||room.state==="end")) draw();
+  }));
+  unsubs.push(r.collection("players").onSnapshot(s=>{ const p = {}; s.forEach(d=>p[d.id]=d.data()); players = p; if(room && /reveal|board|end/.test(room.state)) draw(); }));
+}
+function myRank(){
+  const ps = Object.entries(players).sort((a,b)=>(b[1].score||0)-(a[1].score||0) || (a[1].joined||0)-(b[1].joined||0));
+  return {rank: ps.findIndex(x=>x[0]===uid)+1, of: ps.length};
+}
+
+let drawn = "";
+function draw(){
+  if(!room || !me) return;
+  const st = room.state, key = st + ":" + room.qi + ":" + myRank().rank + ":" + (picked[room.qi]!=null) + ":" + (me.last ? me.last.qi : "") + ":" + (me.score||0);
+  if(key === drawn && st!=="board") return; drawn = key;
+  clearInterval(tInt);
+  if(st==="lobby"){
+    stage(`<div class="center" style="flex:1;display:flex;flex-direction:column">
+      <div class="av big">${avatarSVG(me.av)}</div><div class="big-t">Ներս ես! 🎉</div>
+      <div class="sub">Աչքդ պաստառին վրայ պահէ — խաղը շուտով կը սկսի…</div></div>
+      <div class="foot">Սենեակ ${esc(code)}</div>`);
+  }
+  else if(st==="question"){
+    const q = room.q, qi = room.qi;
+    if(picked[qi]!=null){
+      const c = picked[qi];
+      stage(`<div class="center" style="flex:1;display:flex;flex-direction:column">
+        <div class="sub">Պատասխանդ ղրկուեցաւ</div>
+        <div class="chosen" style="background:${OPT[c].c}">${OPT[c].s} ${esc(q.opts[c])}</div>
+        <div class="sub">Սպասէ միւսներուն… 🤞</div></div>`);
+      return;
+    }
+    if(!qSeenAt[qi]) qSeenAt[qi] = Date.now();
+    stage(`<div class="qtext">${esc(q.text)}</div><div class="tbar"><i id="tb"></i></div>
+      <div class="grid">${q.opts.map((n,i)=>`<button class="ob" data-i="${i}" style="background:${OPT[i].c}"><span class="s">${OPT[i].s}</span>${esc(n)}</button>`).join("")}</div>`);
+    $("stage").querySelectorAll(".ob").forEach(b=>b.onclick = ()=>answer(qi, +b.dataset.i));
+    const dur = (room.dur||20)*1000;
+    const upd = ()=>{ const left = Math.max(0, dur - (Date.now()-qSeenAt[qi])); const tb = $("tb"); if(tb) tb.style.transform = `scaleX(${left/dur})`; };
+    upd(); tInt = setInterval(upd, 200);
+  }
+  else if(st==="reveal"){
+    const L = me.last && me.last.qi===room.qi ? me.last : null;
+    if(!L){ stage(`<div class="center" style="flex:1;display:flex;flex-direction:column"><div class="sub">…</div></div>`); return; }
+    const right = room.q.opts[room.ans];
+    const {rank, of} = myRank();
+    let cls, icon, title;
+    if(L.ok){ cls="ok"; icon="✅"; title="Ճիշդ է!"; }
+    else if(L.c>=0){ cls="bad"; icon="❌"; title="Սխալ!"; }
+    else { cls="late"; icon="⏰"; title="Ուշ մնացիր!"; }
+    if(navigator.vibrate && !buzzed[room.qi]){ buzzed[room.qi] = 1; navigator.vibrate(L.ok ? [40,60,40] : 180); }
+    stage(`<div class="center" style="flex:1;display:flex;flex-direction:column">
+      <div class="icon">${icon}</div><div class="big-t">${title}</div>
+      ${L.ok ? `<div class="pts">+${L.pts}</div>${me.streak>=2?`<div class="sub">🔥 ${me.streak} հատ իրարու ետեւ${me.streak>=3?" (+100)":""}</div>`:""}`
+             : `<div class="sub">Ըսողը՝ <b>${esc(right)}</b></div>`}
+      </div><div class="foot" style="opacity:.9;font-size:17px;font-weight:700">Դիրքդ՝ ${ord(rank)} / ${of}</div>`, "res "+cls);
+  }
+  else if(st==="board"){
+    const {rank, of} = myRank();
+    stage(`<div class="center" style="flex:1;display:flex;flex-direction:column">
+      <div class="sub">Դիրքդ</div><div class="rank">${ord(rank)}</div><div class="sub">${of} խաղացողէ · ${me.score||0} կէտ</div>
+      ${rank===1?`<div class="big-t">👑</div>`:""}</div>`);
+  }
+  else if(st==="end"){
+    const {rank, of} = myRank();
+    const t = rank===1 ? "Դուն յաղթեցիր! 🏆" : rank<=3 ? "Պատուանդանին վրայ ես! 🎉" : "Խաղը վերջացաւ";
+    stage(`<div class="center" style="flex:1;display:flex;flex-direction:column">
+      <div class="av big">${avatarSVG(me.av)}</div><div class="big-t">${t}</div>
+      <div class="rank">${ord(rank)}</div><div class="sub">${of} խաղացողէ · ${me.score||0} կէտ</div></div>`);
+    save({code:null});
+  }
+}
+async function answer(qi, c){
+  if(picked[qi]!=null || !room || room.state!=="question" || room.qi!==qi) return;
+  picked[qi] = c; try{ sessionStorage.setItem("ws_picked_"+code, JSON.stringify(picked)); }catch(e){}
+  if(navigator.vibrate) navigator.vibrate(25);
+  draw();
+  try{
+    await db.collection(ROOMS).doc(code).collection("answers").doc(qi+"_"+uid)
+      .set({uid, qi, c, at: firebase.firestore.FieldValue.serverTimestamp()});
+  }catch(e){ delete picked[qi]; drawn = ""; draw(); }
+}
+
+/* ---------- boot ---------- */
+(async ()=>{
+  try{ ({db, uid} = await WS.ready()); }catch(e){ view("vCode"); $("codeErr").textContent = "Կապ չկայ: " + (e.code||e.message); return; }
+  const p = new URLSearchParams(location.search).get("r") || saved().code;
+  if(p && /^\d{4}$/.test(p)) openRoom(p); else askCode();
+})();
+})();
+</script>
+</body>
+</html>

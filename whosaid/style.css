@@ -1,0 +1,10 @@
+:root{
+  --bg:#E8E5E2;--ink:#16303f;--mute:#5c6b73;--navy:#0C3953;--red:#d22630;--blue:#2f6db5;--gold:#E2811A;--green:#2a9d6f;
+  --sans:"Noto Sans Armenian","Archivo",system-ui,sans-serif;
+  --serif:"Noto Serif Armenian","Noto Sans Armenian",Georgia,serif;
+  --latin:"Archivo","Noto Sans Armenian",system-ui,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+button{font-family:inherit}

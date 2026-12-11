@@ -38,6 +38,8 @@ self.addEventListener("fetch", (event) => {
   // The Merch app's images and print PDFs change when designs are updated,
   // so let them go straight to the network instead of being cached forever.
   if (req.mode !== "navigate" && new URL(req.url).pathname.includes("/merch/")) return;
+  // Who Said It's scripts change with the game, so never serve a stale copy.
+  if (new URL(req.url).pathname.includes("/whosaid/")) return;
 
   // Loading the app page itself: prefer the network (so a leader with
   // signal always gets the latest published version) and fall back to the
