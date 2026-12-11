@@ -13,10 +13,9 @@
 body{background:var(--navy);color:#fff;overflow:hidden}
 .screen{position:fixed;inset:0;display:none;flex-direction:column}
 .screen.on{display:flex}
-.stripe{height:8px;flex:none;background:linear-gradient(90deg,var(--red) 0 33.4%,var(--blue) 0 66.7%,var(--gold) 0)}
 .ctl{position:fixed;right:16px;bottom:16px;display:flex;gap:10px;z-index:20}
-.ctl button{font:800 18px/1 var(--sans);border:0;border-radius:14px;padding:14px 22px;cursor:pointer;background:#fff;color:var(--navy);box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
-.ctl button.ghost{background:rgba(255,255,255,.12);color:#fff}
+.ctl button{font:400 20px/1 var(--fun);border:4px solid var(--ink);border-radius:14px;padding:14px 22px;cursor:pointer;background:#fff;color:var(--navy);box-shadow:0 8px 24px -10px rgba(0,0,0,.6)}
+.ctl button.ghost{background:rgba(255,255,255,.12);color:#fff;border-color:transparent}
 .ctl button:focus-visible{outline:3px solid var(--gold)}
 
 /* gate + setup (leader's laptop/phone, light) */
@@ -52,73 +51,87 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue)}
 #resume{display:none;margin-bottom:18px;background:#fff7e8;border:2px solid var(--gold);border-radius:14px;padding:14px 16px;align-items:center;gap:12px;flex-wrap:wrap}
 
 /* projector screens */
-.brand{font:900 clamp(40px,7vw,110px)/.95 var(--sans);letter-spacing:.01em;margin:0}
-.brand small{display:block;font:700 clamp(14px,1.4vw,22px)/1.2 var(--latin);letter-spacing:.3em;opacity:.6;margin-top:10px}
-#lobby .main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4vw;padding:4vh 4vw 2vh;min-height:0}
+.screen.dark{background:var(--dots),var(--navy)}
+.hlogo{height:clamp(56px,8vh,90px);display:block;flex:none}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+@keyframes wob{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.03)}}
+@keyframes drift{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(8deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes slide{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}
+
+/* title */
+#title{align-items:center;justify-content:center;overflow:hidden}
+#title .big{width:min(62vw,88vh);animation:pop .8s cubic-bezier(.2,1.5,.4,1) both,wob 4s ease-in-out .8s infinite;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35));position:relative;z-index:2}
+#title .tl{font:400 clamp(22px,3vw,48px)/1 var(--fun);color:var(--yellow);margin-top:2vh;letter-spacing:.06em;position:relative;z-index:2;animation:pop .6s .5s both}
+#title .float{position:absolute;width:clamp(60px,8vw,130px);opacity:.9;animation:drift var(--d) ease-in-out infinite}
+#title .float svg{width:100%;display:block}
+
+/* lobby */
+#lobby .main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4vw;padding:3vh 4vw 2vh;min-height:0}
 #lobby .left{display:flex;flex-direction:column;min-height:0}
-.joinbox{background:#fff;color:var(--navy);border-radius:28px;padding:2.2vh 2vw;display:flex;flex-direction:column;align-items:center;gap:1vh;align-self:start}
-.joinbox .qr{width:min(34vh,30vw);aspect-ratio:1}
+#lobby .hlogo{height:clamp(110px,22vh,220px);align-self:flex-start;animation:wob 5s ease-in-out infinite}
+.joinbox{background:#fff;color:var(--ink);border:6px solid var(--ink);box-shadow:10px 10px 0 var(--ink);border-radius:28px;padding:2.2vh 2vw;display:flex;flex-direction:column;align-items:center;gap:1vh;align-self:center;transform:rotate(1.5deg)}
+.joinbox .qr{width:min(40vh,30vw);aspect-ratio:1}
 .joinbox .qr svg{width:100%;height:100%;display:block}
-.joinbox .url{font:700 clamp(13px,1.3vw,20px)/1.2 var(--latin);opacity:.7}
-.joinbox .code{font:900 clamp(40px,6vw,88px)/1 var(--latin);letter-spacing:.12em}
-.joinbox .codel{font:700 clamp(12px,1vw,16px)/1 var(--sans);opacity:.6;text-transform:uppercase;letter-spacing:.2em}
-.count{font:800 clamp(20px,2.2vw,34px)/1 var(--sans);margin:3vh 0 2vh;opacity:.9}
+.joinbox .url{font:400 clamp(13px,1.3vw,20px)/1.2 var(--fun);opacity:.65}
+.joinbox .code{font:400 clamp(44px,6.5vw,96px)/1 var(--block);letter-spacing:.12em}
+.count{font:400 clamp(22px,2.4vw,38px)/1 var(--fun);margin:3vh 0 2vh;color:var(--yellow)}
 .players{flex:1;min-height:0;overflow:hidden;display:flex;flex-wrap:wrap;gap:1.6vh 1.4vw;align-content:flex-start}
 .pl{display:flex;flex-direction:column;align-items:center;width:clamp(80px,8.5vw,140px);animation:pop .45s cubic-bezier(.2,1.6,.4,1) both;cursor:pointer;background:none;border:0;color:#fff;padding:0;font:inherit}
 .pl .av{width:100%;aspect-ratio:1;background:rgba(255,255,255,.1);border-radius:50%;padding:8%}
 .pl .av svg{width:100%;height:100%;display:block}
-.pl b{font:800 clamp(13px,1.25vw,20px)/1.15 var(--sans);margin-top:6px;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pl:hover .av{background:rgba(210,38,48,.5)}
-@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
-.empty{opacity:.55;font-size:clamp(16px,1.6vw,24px)}
+.pl b{font:400 clamp(14px,1.35vw,22px)/1.15 var(--fun);margin-top:6px;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl:hover .av{background:rgba(230,57,70,.55)}
 
-#q .bar,#board .bar,#end .bar{display:flex;align-items:center;gap:2vw;padding:2.2vh 3vw 0;font:800 clamp(16px,1.7vw,28px)/1 var(--sans)}
-#q .bar .n{opacity:.7}
+/* question */
+.bar{display:flex;align-items:center;gap:2vw;padding:2vh 3vw 0;font:400 clamp(18px,1.9vw,30px)/1 var(--fun)}
+#q .bar .n{opacity:.85}
 #q .bar .ans{margin-left:auto;opacity:.85}
-.timer{width:clamp(64px,7vw,110px);aspect-ratio:1;position:relative;flex:none}
+.timer{width:clamp(64px,7vw,108px);aspect-ratio:1;position:relative;flex:none}
 .timer svg{width:100%;height:100%;transform:rotate(-90deg)}
-.timer span{position:absolute;inset:0;display:grid;place-items:center;font:900 clamp(24px,2.6vw,44px)/1 var(--latin)}
-.quote{flex:1;display:flex;align-items:center;justify-content:center;padding:2vh 7vw;min-height:0}
-.quote p{margin:0;font:700 var(--qs,clamp(30px,4.4vw,76px))/1.28 var(--serif);text-align:center;text-wrap:balance}
-.quote p::before{content:"«";color:var(--gold);margin-right:.1em}
-.quote p::after{content:"»";color:var(--gold);margin-left:.1em}
-.who{font:900 clamp(18px,2vw,32px)/1 var(--sans);text-align:center;opacity:.7;margin-bottom:1.5vh;letter-spacing:.06em}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:1.6vh 1.2vw;padding:0 3vw calc(2vh + 66px)}
-.opt{position:relative;border-radius:22px;padding:2.6vh 2vw;display:flex;align-items:center;gap:1.4vw;font:800 clamp(22px,2.9vw,50px)/1.1 var(--sans);transition:opacity .4s,transform .4s,filter .4s;overflow:hidden;min-height:11vh}
-.opt .sh{font-size:.8em;opacity:.85;flex:none;width:1.2em;text-align:center}
-.opt .nm{flex:1;min-width:0;overflow-wrap:anywhere}
-.opt .ct{font:900 .8em/1 var(--latin);flex:none;opacity:0}
-.opt .fill{position:absolute;left:0;top:0;bottom:0;background:rgba(255,255,255,.16);width:0;transition:width .8s ease}
-.reveal .opt.no{opacity:.28;filter:saturate(.4)}
-.reveal .opt.yes{transform:scale(1.03);box-shadow:0 0 0 6px #fff,0 18px 50px -10px rgba(0,0,0,.6)}
-.reveal .opt .ct{opacity:1}
-.reveal .opt.yes .sh::after{content:""}
-.rightppl{display:flex;gap:.8vw;justify-content:center;flex-wrap:wrap;padding:0 4vw 1.6vh;min-height:0}
-.rightppl .mini{width:clamp(34px,3.6vw,58px)}
+.timer span{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(26px,2.8vw,46px)/1 var(--block)}
+.quote{flex:1;display:flex;align-items:center;justify-content:center;padding:1vh 6vw 3vh;min-height:0}
+.bubble{position:relative;background:#fff;color:var(--ink);border:6px solid var(--ink);border-radius:36px;box-shadow:10px 10px 0 var(--ink);padding:3.4vh 3.4vw;max-width:100%;transform:rotate(-1deg)}
+.bubble::after{content:"";position:absolute;left:18%;bottom:-40px;width:56px;height:44px;background:#fff;border:6px solid var(--ink);border-top:0;border-left:0;clip-path:polygon(0 0,100% 0,100% 100%);transform:skewX(-30deg);box-shadow:none}
+.bubble p{margin:0;font:400 var(--qs,clamp(30px,4.4vw,76px))/1.22 var(--fun);text-align:center;text-wrap:balance}
+.rightppl{display:flex;gap:.8vw;justify-content:center;flex-wrap:wrap;padding:0 4vw 1.4vh;min-height:clamp(34px,3.6vw,58px)}
+.rightppl .mini{width:clamp(34px,3.6vw,58px);animation:pop .4s cubic-bezier(.2,1.6,.4,1) both}
 .rightppl .mini svg{width:100%;display:block}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2vw;padding:0 4vw calc(2vh + 70px);align-items:stretch}
+.opts .tag{font-size:clamp(24px,3vw,54px);min-height:20vh}
+.tag .tally{display:flex;justify-content:center;gap:.3em;padding:0 .4em .35em;min-height:.9em}
+.tag .tally svg{height:.8em}
+.reveal .tag.no{filter:grayscale(.6)}.reveal .tag.no>*{opacity:.3}
+.reveal .tag.no::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 5px),var(--red) calc(50% - 5px),var(--red) calc(50% + 5px),transparent calc(50% + 5px))}
+.reveal .tag.yes{transform:rotate(0) scale(1.08);z-index:2}
+.stamp{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-14deg);font:400 .55em/1 var(--block);color:var(--red);border:5px solid var(--red);border-radius:10px;padding:.2em .4em .1em;background:rgba(255,255,255,.9);white-space:nowrap;animation:stamp .35s .2s cubic-bezier(.2,1.8,.5,1) both}
+@keyframes stamp{from{transform:translate(-50%,-50%) rotate(-14deg) scale(3);opacity:0}to{transform:translate(-50%,-50%) rotate(-14deg) scale(1);opacity:1}}
 
-.lb{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.4vh;padding:2vh 14vw 6vh}
-.lb h2{font:900 clamp(34px,4.5vw,72px)/1 var(--sans);margin:0 0 2vh;text-align:center}
-.lr{display:flex;align-items:center;gap:1.4vw;background:rgba(255,255,255,.08);border-radius:18px;padding:1.2vh 1.6vw;font:800 clamp(20px,2.4vw,40px)/1 var(--sans);animation:slide .5s ease both}
-.lr .rk{width:1.6em;font-family:var(--latin);opacity:.7}
+/* leaderboard */
+.topbar{display:flex;align-items:center;gap:2vw;padding:2vh 3vw 0}
+.lb{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.4vh;padding:0 14vw 8vh}
+.lb h2{font:400 clamp(36px,4.8vw,76px)/1 var(--block);margin:0 0 2vh;text-align:center;color:var(--yellow)}
+.lr{display:flex;align-items:center;gap:1.4vw;background:#fff;color:var(--ink);border:4px solid var(--ink);box-shadow:6px 6px 0 rgba(0,0,0,.35);border-radius:18px;padding:1vh 1.6vw;font:400 clamp(22px,2.5vw,42px)/1 var(--fun);animation:slide .5s ease both}
+.lr:nth-child(odd){transform:rotate(-.6deg)}.lr:nth-child(even){transform:rotate(.6deg)}
+.lr .rk{width:1.4em;font-family:var(--block);opacity:.6}
 .lr .av{width:clamp(44px,5vw,80px);flex:none}.lr .av svg{width:100%;display:block}
 .lr .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lr .sc{font-family:var(--latin)}
-.lr .mv{font:800 .6em/1 var(--latin);width:2.6em;text-align:right}
-.lr .mv.up{color:#69db7c}.lr .mv.dn{color:#ff8787}
-.lr.first{background:var(--gold);color:var(--navy)}
-@keyframes slide{from{transform:translateX(-30px);opacity:0}to{transform:none;opacity:1}}
+.lr .sc{font-family:var(--block)}
+.lr .mv{font:400 .6em/1 var(--fun);width:3em;text-align:right}
+.lr .mv.up{color:var(--green)}.lr .mv.dn{color:var(--red)}
+.lr.first{background:var(--yellow)}
 
+/* end */
 .podium{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2vw;padding:0 6vw}
 .pod{display:flex;flex-direction:column;align-items:center;width:clamp(140px,20vw,320px)}
 .pod .av{width:60%;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}.pod .av svg{width:100%;display:block}
-.pod b{font:900 clamp(20px,2.4vw,40px)/1.1 var(--sans);margin:1vh 0 .4vh;text-align:center}
-.pod i{font:800 clamp(16px,1.7vw,28px)/1 var(--latin);font-style:normal;opacity:.8;margin-bottom:1vh}
-.pod .blk{width:100%;border-radius:18px 18px 0 0;display:flex;justify-content:center;padding-top:2vh;font:900 clamp(40px,6vw,100px)/1 var(--latin);color:var(--navy)}
-.pod.p1 .blk{height:30vh;background:var(--gold)}.pod.p2 .blk{height:21vh;background:#dfe4e8}.pod.p3 .blk{height:14vh;background:#d9a066}
+.pod b{font:400 clamp(22px,2.6vw,44px)/1.1 var(--fun);margin:1vh 0 .4vh;text-align:center}
+.pod i{font:400 clamp(18px,1.9vw,30px)/1 var(--block);font-style:normal;opacity:.85;margin-bottom:1vh}
+.pod .blk{width:100%;border:5px solid var(--ink);border-bottom:0;border-radius:18px 18px 0 0;display:flex;justify-content:center;padding-top:2vh;font:400 clamp(44px,6vw,100px)/1 var(--block);color:var(--ink)}
+.pod.p1 .blk{height:30vh;background:var(--yellow)}.pod.p2 .blk{height:21vh;background:#dfe4e8}.pod.p3 .blk{height:14vh;background:#e0a06a}
 .pod.p1{order:2}.pod.p2{order:1}.pod.p3{order:3}
 .pod.p1 .av{animation-delay:1.2s}.pod.p2 .av{animation-delay:.6s}.pod.p3 .av{animation-delay:0s}
-.rest{display:flex;gap:1vw 2vw;flex-wrap:wrap;justify-content:center;padding:2vh 4vw 3vh;font:700 clamp(14px,1.4vw,22px)/1.2 var(--sans);opacity:.8}
+.endh{font:400 clamp(40px,5.5vw,90px)/1 var(--block);color:var(--yellow);margin:0}
+.rest{display:flex;gap:1vw 2vw;flex-wrap:wrap;justify-content:center;padding:2vh 4vw 3vh;font:400 clamp(16px,1.5vw,24px)/1.2 var(--fun);opacity:.85}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -138,7 +151,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue)}
 <!-- setup -->
 <div class="screen" id="setup">
   <div class="wrap">
-    <div class="top"><h1>Ո՞Վ ԸՍԱՒ</h1><a href="../">← Scout app</a></div>
+    <div class="top"><img src="logo.svg" alt="Ո՞Վ ԸՍԱՒ" style="height:84px"><a href="../">← Scout app</a></div>
     <div id="resume"><b id="resumeTxt"></b><button class="btn" id="resumeBtn">Resume it</button><button class="btn light" id="resumeDrop">Forget it</button></div>
     <div class="cols">
       <div class="card">
@@ -165,44 +178,46 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue)}
   </div>
 </div>
 
+<!-- title -->
+<div class="screen dark" id="title">
+  <div id="floats"></div>
+  <img class="big" src="logo.svg" alt="Ո՞Վ ԸՍԱՒ">
+  <div class="tl">WHO SAID IT?</div>
+</div>
+
 <!-- lobby -->
-<div class="screen" id="lobby">
-  <div class="stripe"></div>
+<div class="screen dark" id="lobby">
   <div class="main">
     <div class="left">
-      <h1 class="brand">Ո՞Վ ԸՍԱՒ<small>WHO SAID IT?</small></h1>
+      <img class="hlogo" src="logo.svg" alt="Ո՞Վ ԸՍԱՒ">
       <div class="count" id="lcount"></div>
       <div class="players" id="lplayers"></div>
     </div>
     <div class="joinbox">
       <div class="qr" id="qr"></div>
       <div class="url" id="jurl"></div>
-      <div class="codel">Սենեակ</div>
       <div class="code" id="jcode"></div>
     </div>
   </div>
 </div>
 
 <!-- question / reveal -->
-<div class="screen" id="q">
-  <div class="stripe"></div>
-  <div class="bar"><span class="n" id="qn"></span><div class="timer" id="timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle id="tarc" cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><span id="tnum"></span></div><span class="ans" id="qans"></span></div>
-  <div class="quote"><p id="qtext"></p></div>
-  <div class="who">Ո՞Վ ԸՍԱՒ</div>
+<div class="screen dark" id="q">
+  <div class="bar"><img class="hlogo" src="logo.svg" alt=""><span class="n" id="qn"></span><div class="timer" id="timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle id="tarc" cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><span id="tnum"></span></div><span class="ans" id="qans"></span></div>
+  <div class="quote"><div class="bubble"><p id="qtext"></p></div></div>
   <div class="rightppl" id="rightppl"></div>
   <div class="opts" id="opts"></div>
 </div>
 
 <!-- leaderboard -->
-<div class="screen" id="board">
-  <div class="stripe"></div>
+<div class="screen dark" id="board">
+  <div class="topbar"><img class="hlogo" src="logo.svg" alt=""></div>
   <div class="lb" id="lb"></div>
 </div>
 
 <!-- end -->
-<div class="screen" id="end">
-  <div class="stripe"></div>
-  <div class="bar" style="justify-content:center;padding-top:5vh"><h1 class="brand" style="font-size:clamp(36px,5vw,80px)">Յաղթողները</h1></div>
+<div class="screen dark" id="end">
+  <div class="topbar" style="justify-content:space-between"><img class="hlogo" src="logo.svg" alt=""><h1 class="endh">Յաղթողները</h1><span style="width:clamp(56px,8vh,90px)"></span></div>
   <div class="podium" id="podium"></div>
   <div class="rest" id="rest"></div>
 </div>
@@ -310,6 +325,7 @@ async function createRoom(){
     await db.collection(ROOMS).doc(code).set({state:"lobby", qi:-1, total:G.questions.length, dur:G.dur, q:null, ans:null,
       created: firebase.firestore.FieldValue.serverTimestamp(), host: uid});
     remember(code);
+    G.title = true;
     attach(code);
   }catch(e){ $("createErr").textContent = "Couldn't create the game: " + (e.code||e.message); $("create").disabled = false; }
 }
@@ -327,19 +343,34 @@ function attach(code){
   }));
   G.unsubs.push(room.collection("players").onSnapshot(s=>{
     const p = {}; s.forEach(d=>p[d.id] = Object.assign({id:d.id}, d.data())); G.players = p;
-    if(G.room && G.room.state==="lobby") renderLobby();
+    if(G.room && G.room.state==="lobby" && !G.title) renderLobby();
     if(G.room && G.room.state==="question") renderAnswered();
     if(G.room && G.room.state==="reveal") renderQuestion(true);
+    if(G.room && G.room.state==="board") renderBoard();
+    if(G.room && G.room.state==="end") renderEnd();
   }));
 }
 
 function render(){
   const st = G.room.state;
-  if(st==="lobby"){ renderLobby(); show("lobby"); }
+  if(st==="lobby" && G.title){ renderTitle(); show("title"); }
+  else if(st==="lobby"){ renderLobby(); show("lobby"); }
   else if(st==="question"){ renderQuestion(false); show("q"); }
   else if(st==="reveal"){ renderQuestion(true); show("q"); }
   else if(st==="board"){ renderBoard(); show("board"); }
   else if(st==="end"){ renderEnd(); show("end"); }
+}
+
+/* title */
+function renderTitle(){
+  const f = $("floats");
+  if(!f.childElementCount){
+    const spots = [[6,10],[16,70],[80,8],[88,62],[4,42],[70,82],[30,6],[90,34],[50,86],[22,86]];
+    f.innerHTML = spots.map(([x,y],i)=>`<span class="float" style="left:${x}%;top:${y}%;--d:${4+i%4}s;animation-delay:-${i*0.7}s">${avatarSVG(Math.random())}</span>`).join("");
+  }
+  const go = ()=>{ G.title = false; render(); };
+  primary = go;
+  controls([["⛶", toggleFs, "ghost"], ["Open the lobby ▶", go]]);
 }
 
 /* lobby */
@@ -356,8 +387,7 @@ function renderLobby(){
   $("lcount").textContent = ps.length ? `${ps.length} խաղացող` : "";
   const box = $("lplayers");
   const have = new Set([...box.children].map(c=>c.dataset.id));
-  if(!ps.length){ box.innerHTML = `<div class="empty">Scan the code to join · Քոտը սքանէ ու միացիր</div>`; }
-  else{
+  {
     [...box.children].forEach(c=>{ if(!G.players[c.dataset.id]) c.remove(); });
     ps.forEach(p=>{
       let el = box.querySelector(`[data-id="${p.id}"]`);
@@ -409,9 +439,15 @@ function renderAnswered(){
   if(!G.room || G.room.state!=="question") return;
   $("qans").textContent = `${Object.keys(G.answers).filter(id=>G.players[id]).length} / ${Object.keys(G.players).length} պատասխանած`;
 }
+function tally(n){
+  let out = "";
+  for(let g=0; g<Math.floor(n/5); g++) out += `<svg viewBox="0 0 30 24"><path d="M4 2v20M10 2v20M16 2v20M22 2v20M1 18L27 6" stroke="#13202b" stroke-width="3" stroke-linecap="round"/></svg>`;
+  const k = n%5; if(k) out += `<svg viewBox="0 0 ${6*k+2} 24"><path d="${Array.from({length:k},(_,i)=>`M${4+6*i} 2v20`).join("")}" stroke="#13202b" stroke-width="3" stroke-linecap="round"/></svg>`;
+  return out || `<span style="font:400 .5em/1 var(--fun);opacity:.35">0</span>`;
+}
 function fitQuote(text){
   const n = text.length;
-  const s = n < 50 ? "clamp(34px,5.2vw,92px)" : n < 110 ? "clamp(28px,4.2vw,72px)" : n < 200 ? "clamp(22px,3.2vw,54px)" : "clamp(18px,2.4vw,40px)";
+  const s = n < 40 ? "clamp(32px,4.6vw,84px)" : n < 90 ? "clamp(26px,3.5vw,62px)" : n < 170 ? "clamp(20px,2.6vw,46px)" : "clamp(16px,2vw,34px)";
   $("qtext").style.setProperty("--qs", s);
 }
 function renderQuestion(revealed){
@@ -419,20 +455,24 @@ function renderQuestion(revealed){
   $("q").classList.toggle("reveal", revealed);
   $("qn").textContent = `${r.qi+1} / ${r.total}`;
   $("qtext").textContent = q.text; fitQuote(q.text);
-  const counts = r.counts || [0,0,0,0], tot = Math.max(1, counts.reduce((a,b)=>a+b,0));
-  $("opts").innerHTML = q.opts.map((n,i)=>`<div class="opt ${revealed?(i===r.ans?"yes":"no"):""}" style="background:${OPT[i].c}">
-    <span class="fill" style="width:${revealed?Math.round(100*counts[i]/tot):0}%"></span>
-    <span class="sh">${revealed&&i===r.ans?"✓":OPT[i].s}</span><span class="nm">${esc(n)}</span><span class="ct">${revealed?counts[i]:""}</span></div>`).join("");
+  const counts = r.counts || [0,0,0,0];
+  const okey = r.qi + ":" + revealed + ":" + counts.join(",");
+  if($("opts").dataset.k !== okey){ $("opts").dataset.k = okey;
+  $("opts").innerHTML = q.opts.map((n,i)=>`<div class="tag ${revealed?(i===r.ans?"yes":"no"):""}" style="--c:${OPT[i].c};--r:${OPT[i].r}deg">
+    <div class="hd" style="color:${OPT[i].t}"><span class="l">${OPT[i].s}</span><span class="w">ԱՆՈՒՆՍ</span></div>
+    <div class="nm">${esc(n)}</div><div class="tally">${revealed?tally(counts[i]):""}</div>
+    ${revealed&&i===r.ans?`<div class="stamp">ԻՆՔՆ Է</div>`:""}</div>`).join(""); }
   if(revealed){
     clearInterval(G.timer);
     $("timer").style.visibility = "hidden";
     const right = Object.values(G.players).filter(p=>p.last && p.last.qi===r.qi && p.last.ok).sort((a,b)=>b.last.pts-a.last.pts);
-    $("rightppl").innerHTML = right.map(p=>`<span class="mini" title="${esc(p.name)}">${avatarSVG(p.av)}</span>`).join("");
+    const rp = right.map(p=>`<span class="mini" title="${esc(p.name)}">${avatarSVG(p.av)}</span>`).join("");
+    if($("rightppl").dataset.h !== rp){ $("rightppl").innerHTML = rp; $("rightppl").dataset.h = rp; }
     $("qans").textContent = right.length ? `${right.length} ճիշդ գտաւ` : "Ոչ ոք գտաւ 😬";
     primary = showBoard;
     controls([["⛶", toggleFs, "ghost"], ["Next ▶", showBoard]]);
   } else {
-    $("timer").style.visibility = ""; $("rightppl").innerHTML = "";
+    $("timer").style.visibility = ""; $("rightppl").innerHTML = ""; $("rightppl").dataset.h = "";
     renderAnswered(); tick();
     primary = ()=>reveal();
     controls([["⛶", toggleFs, "ghost"], ["Skip timer", ()=>reveal(), "ghost"]]);
@@ -473,12 +513,13 @@ async function showBoard(){
 }
 function renderBoard(){
   const ps = ranked(), top = ps.slice(0,5);
-  $("lb").innerHTML = `<h2>Դասակարգ</h2>` + top.map((p,i)=>{
+  const lbh = `<h2>Դասակարգ</h2>` + top.map((p,i)=>{
     const was = G.prevRank[p.id], mv = was==null ? 0 : was - i;
     const pts = p.last && p.last.qi===G.room.qi ? p.last.pts : 0;
     return `<div class="lr ${i===0?"first":""}" style="animation-delay:${i*0.08}s"><span class="rk">${i+1}</span><span class="av">${avatarSVG(p.av)}</span>
       <span class="nm">${esc(p.name)}${p.streak>=3?" 🔥":""}</span><span class="mv ${mv>0?"up":mv<0?"dn":""}">${mv>0?"▲"+mv:mv<0?"▼"+(-mv):pts?"+"+pts:""}</span><span class="sc">${p.score||0}</span></div>`;
   }).join("");
+  if($("lb").dataset.h !== lbh){ $("lb").innerHTML = lbh; $("lb").dataset.h = lbh; }
   const next = G.room.qi+1;
   primary = ()=>askQuestion(next);
   controls([["⛶", toggleFs, "ghost"], [`Question ${next+1} ▶`, ()=>askQuestion(next)]]);
@@ -489,7 +530,8 @@ async function finish(){
 }
 function renderEnd(){
   const ps = ranked();
-  $("podium").innerHTML = ps.slice(0,3).map((p,i)=>`<div class="pod p${i+1}"><span class="av">${avatarSVG(p.av)}</span><b>${esc(p.name)}</b><i>${p.score||0}</i><div class="blk">${i+1}</div></div>`).join("");
+  const ph = ps.slice(0,3).map((p,i)=>`<div class="pod p${i+1}"><span class="av">${avatarSVG(p.av)}</span><b>${esc(p.name)}</b><i>${p.score||0}</i><div class="blk">${i+1}</div></div>`).join("");
+  if($("podium").dataset.h !== ph){ $("podium").innerHTML = ph; $("podium").dataset.h = ph; }
   $("rest").innerHTML = ps.slice(3).map((p,i)=>`<span>${i+4}. ${esc(p.name)} · ${p.score||0}</span>`).join("");
   primary = null;
   try{ localStorage.removeItem(HOST_KEY); }catch(e){}

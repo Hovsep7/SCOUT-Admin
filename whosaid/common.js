@@ -88,10 +88,10 @@ function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, ch=>({"&":"&amp
 function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 
 const OPT = [
-  {c:"#d22630", s:"▲"},
-  {c:"#2f6db5", s:"◆"},
-  {c:"#E2811A", s:"●"},
-  {c:"#2a9d6f", s:"■"}
+  {c:"#E63946", s:"Ա", t:"#fff", r:-2.5},
+  {c:"#3a86ff", s:"Բ", t:"#fff", r:1.8},
+  {c:"#FFB703", s:"Գ", t:"#13202b", r:-1.2},
+  {c:"#2BB673", s:"Դ", t:"#fff", r:2.6}
 ];
 
 window.WS = { ready, avatarSVG, esc, shuffle, OPT, ROOMS: "whosaid_rooms" };

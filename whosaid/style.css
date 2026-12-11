@@ -1,10 +1,19 @@
+@font-face{font-family:"Euro2016";src:url(fonts/Euro2016.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"GlazzArm";src:url(fonts/GlazzArm.ttf) format("truetype");font-display:swap}
 :root{
-  --bg:#E8E5E2;--ink:#16303f;--mute:#5c6b73;--navy:#0C3953;--red:#d22630;--blue:#2f6db5;--gold:#E2811A;--green:#2a9d6f;
-  --sans:"Noto Sans Armenian","Archivo",system-ui,sans-serif;
-  --serif:"Noto Serif Armenian","Noto Sans Armenian",Georgia,serif;
-  --latin:"Archivo","Noto Sans Armenian",system-ui,sans-serif;
+  --bg:#E8E5E2;--ink:#13202b;--mute:#5c6b73;--navy:#0C3953;--red:#E63946;--blue:#3a86ff;--gold:#FFB703;--green:#2BB673;--yellow:#FFD23F;
+  --fun:"Euro2016","Noto Sans Armenian",system-ui,sans-serif;
+  --block:"GlazzArm","Euro2016","Noto Sans Armenian",system-ui,sans-serif;
+  --sans:"Noto Sans Armenian",system-ui,sans-serif;
+  --dots:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2.6px) 0 0/30px 30px;
 }
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{font:16px/1.45 var(--sans);-webkit-font-smoothing:antialiased}
 button{font-family:inherit}
+/* name tag — the answer option */
+.tag{position:relative;display:flex;flex-direction:column;background:#fff;color:var(--ink);border:5px solid var(--ink);border-radius:18px;box-shadow:7px 7px 0 var(--ink);overflow:hidden;transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .4s,filter .4s}
+.tag .hd{background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;gap:.5em;padding:.25em .6em .2em;border-bottom:5px solid var(--ink)}
+.tag .hd .l{font:400 1.25em/1 var(--block)}
+.tag .hd .w{font:400 .62em/1 var(--block);letter-spacing:.12em;opacity:.9}
+.tag .nm{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font:400 1em/1.1 var(--fun);padding:.45em .4em;overflow-wrap:anywhere}
