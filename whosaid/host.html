@@ -156,8 +156,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue)}
     <div class="cols">
       <div class="card">
         <h2>Quotes</h2>
-        <p class="hint">One per line: <code>Who said it: what they said</code>. Use the same spelling for a person every time — the other answer options are picked from everyone else on the list.</p>
-        <textarea id="bank" spellcheck="false" placeholder="Մեսրոպ: Ես քեզի ըսի, պիտի տեղայ…&#10;Kenar: Five more minutes and we leave. (40 minutes later)&#10;Daniel: Who took my hat?"></textarea>
+        <p class="hint">One per line: <code>Who said it: what they said | Wrong 1, Wrong 2, Wrong 3</code>. The part after <code>|</code> fixes the options; the right name lands in a random slot (or write all four after <code>|</code> to fix the order too). Leave out <code>| …</code> and the wrong names are picked at random from everyone else.</p>
+        <textarea id="bank" spellcheck="false" placeholder="Մեսրոպ: Ես քեզի ըսի, պիտի տեղայ… | Kenar, Daniel, Ardashes&#10;Kenar: Five more minutes and we leave | Mesrob, Vladimir Putin, Pablo&#10;Daniel: Who took my hat?"></textarea>
         <div class="stat" id="stat"></div>
         <div class="warn" id="warn"></div>
         <div class="saved" id="saved"></div>
@@ -272,7 +272,16 @@ function parseBank(){
     const l = line.trim(); if(!l) return;
     const k = l.indexOf(":");
     if(k<1 || !l.slice(k+1).trim()){ bad.push(i+1); return; }
-    quotes.push({who: norm(l.slice(0,k)), text: l.slice(k+1).trim().replace(/^[«"“]+|[»"”]+$/g,"").trim()});
+    let rest = l.slice(k+1), opts = null;
+    const bar = rest.lastIndexOf("|");
+    if(bar >= 0){
+      opts = [...new Set(rest.slice(bar+1).split(",").map(norm).filter(Boolean))];
+      rest = rest.slice(0, bar);
+      if(!opts.length) opts = null;
+    }
+    const text = rest.trim().replace(/^[«"“]+|[»"”]+$/g,"").trim();
+    if(!text){ bad.push(i+1); return; }
+    quotes.push({who: norm(l.slice(0,k)), text, opts});
   });
   const people = [...new Set(quotes.map(q=>q.who))];
   const decoys = [...new Set($("decoys").value.split(/\n/).map(norm).filter(Boolean))].filter(d=>!people.includes(d));
@@ -306,7 +315,13 @@ function buildQuestions(){
   let qs = shuffle(b.quotes);
   const nq = $("nq").value; if(nq!=="all") qs = qs.slice(0, +nq);
   return qs.map(q=>{
-    const opts = shuffle([q.who].concat(shuffle(all.filter(n=>n!==q.who)).slice(0,3)));
+    let opts;
+    if(q.opts){
+      // fixed options: if the right name is in the list, keep the exact order written;
+      // otherwise drop it into a random slot among the wrong ones
+      if(q.opts.includes(q.who)) opts = q.opts.slice(0,4);
+      else { opts = q.opts.slice(0,3); opts.splice(Math.floor(Math.random()*(opts.length+1)), 0, q.who); }
+    } else opts = shuffle([q.who].concat(shuffle(all.filter(n=>n!==q.who)).slice(0,3)));
     return {text:q.text, opts, ans: opts.indexOf(q.who)};
   });
 }
