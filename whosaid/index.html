@@ -48,7 +48,7 @@ input:focus{outline:3px solid var(--gold)}
 .chosen{border-radius:20px;padding:16px 22px;font:800 24px/1.2 var(--sans);margin:18px 0}
 .res.ok{background:var(--green)}.res.bad{background:var(--red)}.res.late{background:#4a5560}
 .res .icon{font-size:80px;line-height:1}
-.res .pts{font:900 46px/1 var(--latin);margin:10px 0;background:rgba(0,0,0,.18);padding:10px 22px;border-radius:999px}
+.res .gain{font:900 46px/1 var(--latin);margin:10px 0;background:rgba(0,0,0,.18);padding:10px 22px;border-radius:999px}
 .rank{font:900 64px/1 var(--latin);margin:10px 0}
 .foot{margin-top:auto;padding-top:20px;font-size:14px;opacity:.6;text-align:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -164,7 +164,7 @@ function enter(){
     if(!s.exists){ if(gotMe) return showJoin("Խաղէն հանուեցար — կրնաս նորէն միանալ"); return; }
     gotMe = true; me = s.data();
     $("meAv").innerHTML = avatarSVG(me.av); $("meName").textContent = me.name; $("mePts").textContent = me.score||0;
-    if(room && (room.state==="reveal"||room.state==="board"||room.state==="end")) draw();
+    draw();
   }));
   unsubs.push(r.collection("players").onSnapshot(s=>{ const p = {}; s.forEach(d=>p[d.id]=d.data()); players = p; if(room && /reveal|board|end/.test(room.state)) draw(); }));
 }
@@ -215,7 +215,7 @@ function draw(){
     if(navigator.vibrate && !buzzed[room.qi]){ buzzed[room.qi] = 1; navigator.vibrate(L.ok ? [40,60,40] : 180); }
     stage(`<div class="center" style="flex:1;display:flex;flex-direction:column">
       <div class="icon">${icon}</div><div class="big-t">${title}</div>
-      ${L.ok ? `<div class="pts">+${L.pts}</div>${me.streak>=2?`<div class="sub">🔥 ${me.streak} հատ իրարու ետեւ${me.streak>=3?" (+100)":""}</div>`:""}`
+      ${L.ok ? `<div class="gain">+${L.pts}</div>${me.streak>=2?`<div class="sub">🔥 ${me.streak} հատ իրարու ետեւ${me.streak>=3?" (+100)":""}</div>`:""}`
              : `<div class="sub">Ըսողը՝ <b>${esc(right)}</b></div>`}
       </div><div class="foot" style="opacity:.9;font-size:17px;font-weight:700">Դիրքդ՝ ${ord(rank)} / ${of}</div>`, "res "+cls);
   }
