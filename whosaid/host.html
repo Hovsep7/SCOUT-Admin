@@ -453,7 +453,7 @@ async function askQuestion(i){
   G.ansUnsub = room.collection("answers").where("qi","==",i).onSnapshot(s=>{
     const a = {}; s.forEach(d=>{ const v = d.data(); a[v.uid] = v; }); G.answers = a;
     renderAnswered();
-    const ids = Object.keys(G.players).filter(id=>id!==q.by);
+    const ids = Object.keys(G.players);
     if(G.room && G.room.state==="question" && ids.length && ids.every(id=>a[id])) setTimeout(()=>reveal(), 700);
   });
   await room.update({state:"question", qi:i, q:{text:q.text, opts:q.opts, by:q.by||null}, ans:null, counts:null,
@@ -474,7 +474,7 @@ function tick(){
 }
 function renderAnswered(){
   if(!G.room || G.room.state!=="question") return;
-  const by = G.room.q && G.room.q.by, ids = Object.keys(G.players).filter(id=>id!==by);
+  const ids = Object.keys(G.players);
   $("qans").textContent = `${ids.filter(id=>G.answers[id]).length} / ${ids.length} պատասխանած`;
 }
 function tally(n){
@@ -528,7 +528,6 @@ async function reveal(){
   const counts = [0,0,0,0];
   const batch = db.batch(), room = db.collection(ROOMS).doc(G.code);
   Object.values(G.players).forEach(p=>{
-    if(q.by && p.id===q.by){ batch.update(room.collection("players").doc(p.id), {last:{qi, own:true, ok:false, pts:0, c:-1}}); return; }
     const a = G.answers[p.id];
     let ok = false, pts = 0, c = -1;
     if(a && typeof a.c==="number"){
