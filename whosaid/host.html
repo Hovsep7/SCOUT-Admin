@@ -90,6 +90,8 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue)}
 .timer svg{width:100%;height:100%;transform:rotate(-90deg)}
 .timer span{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(26px,2.8vw,46px)/1 var(--block)}
 .quote{flex:1;display:flex;align-items:center;justify-content:center;padding:1vh 6vw 3vh;min-height:0}
+.qwrap{display:flex;flex-direction:column;align-items:center;gap:2.2vh;max-width:100%}
+.qfrom{font:400 clamp(18px,2vw,32px)/1 var(--fun);color:var(--ink);background:var(--yellow);border:4px solid var(--ink);border-radius:999px;padding:.35em .9em;transform:rotate(-3deg);box-shadow:4px 4px 0 var(--ink)}
 .bubble{position:relative;background:#fff;color:var(--ink);border:6px solid var(--ink);border-radius:36px;box-shadow:10px 10px 0 var(--ink);padding:3.4vh 3.4vw;max-width:100%;transform:rotate(-1deg)}
 .bubble::after{content:"";position:absolute;left:18%;bottom:-40px;width:56px;height:44px;background:#fff;border:6px solid var(--ink);border-top:0;border-left:0;clip-path:polygon(0 0,100% 0,100% 100%);transform:skewX(-30deg);box-shadow:none}
 .bubble p{margin:0;font:400 var(--qs,clamp(30px,4.4vw,76px))/1.22 var(--fun);text-align:center;text-wrap:balance}
@@ -168,6 +170,9 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue)}
           <p class="hint">Extra names to use as wrong answers (one per line). Optional.</p>
           <div class="field"><textarea id="decoys" spellcheck="false" placeholder="Vladimir Putin&#10;Ծանուցիչ"></textarea></div>
           <div class="field"><label for="nq">Questions</label><select id="nq"></select></div>
+          <div class="field"><label for="pq">Players' own quotes</label>
+            <select id="pq"><option value="all" selected>All of them</option><option value="5">5</option><option value="10">10</option><option value="0">None</option></select>
+            <p class="hint" style="margin:6px 0 0">Everyone writes a quote of theirs when they join; these get mixed in with the list above, with the other players' names as options.</p></div>
           <div class="field"><label for="dur">Seconds per question</label>
             <select id="dur"><option>10</option><option>15</option><option selected>20</option><option>30</option></select></div>
           <button class="btn red" id="create" style="width:100%">Open the lobby →</button>
@@ -204,7 +209,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue)}
 <!-- question / reveal -->
 <div class="screen dark" id="q">
   <div class="bar"><img class="hlogo" src="logo.svg" alt=""><span class="n" id="qn"></span><div class="timer" id="timer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle id="tarc" cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"/></svg><span id="tnum"></span></div><span class="ans" id="qans"></span></div>
-  <div class="quote"><div class="bubble"><p id="qtext"></p></div></div>
+  <div class="quote"><div class="qwrap"><div class="qfrom" id="qfrom">Մեր մէջէն մէկը ըսաւ 👀</div><div class="bubble"><p id="qtext"></p></div></div></div>
   <div class="rightppl" id="rightppl"></div>
   <div class="opts" id="opts"></div>
 </div>
@@ -297,7 +302,7 @@ function refreshStats(){
   const sel = $("nq"), cur = sel.value, n = b.quotes.length;
   sel.innerHTML = [5,10,15,20].filter(x=>x<n).map(x=>`<option value="${x}">${x}</option>`).join("") + `<option value="all">All (${n})</option>`;
   if([...sel.options].some(o=>o.value===cur)) sel.value = cur; else sel.value = n>15 ? "15" : "all";
-  $("create").disabled = n < 1 || names < 2;
+  $("create").disabled = (n < 1 && $("pq").value==="0") || (n >= 1 && names < 2);
 }
 let saveT = null;
 function queueSave(){
@@ -336,7 +341,8 @@ async function createRoom(){
       const d = await db.collection(ROOMS).doc(code).get();
       if(!d.exists || d.data().state==="end") break;
     }
-    G.questions = buildQuestions(); G.dur = +$("dur").value;
+    G.questions = buildQuestions(); G.dur = +$("dur").value; G.pq = $("pq").value;
+    { const b = parseBank(); G.pool = b.people.concat(b.decoys); }
     await db.collection(ROOMS).doc(code).set({state:"lobby", qi:-1, total:G.questions.length, dur:G.dur, q:null, ans:null,
       created: firebase.firestore.FieldValue.serverTimestamp(), host: uid});
     remember(code);
@@ -344,7 +350,7 @@ async function createRoom(){
     attach(code);
   }catch(e){ $("createErr").textContent = "Couldn't create the game: " + (e.code||e.message); $("create").disabled = false; }
 }
-function remember(code){ try{ localStorage.setItem(HOST_KEY, JSON.stringify({code, questions:G.questions, dur:G.dur, t:Date.now()})); }catch(e){} }
+function remember(code){ try{ localStorage.setItem(HOST_KEY, JSON.stringify({code, questions:G.questions, dur:G.dur, pq:G.pq, pool:G.pool, t:Date.now()})); }catch(e){} }
 
 function attach(code){
   G.code = code;
@@ -421,7 +427,23 @@ async function kick(id){
 }
 
 /* question flow */
-function startGame(){ askQuestion(0); }
+async function startGame(){
+  // players' own quotes become questions, with other players' names as the options
+  const everyone = Object.values(G.players);
+  const names = [...new Set(everyone.map(p=>p.name))];
+  let authors = shuffle(everyone.filter(p=>(p.quote||"").trim()));
+  if(G.pq !== "all") authors = authors.slice(0, +G.pq || 0);
+  const mine = authors.map(p=>{
+    let others = shuffle(names.filter(n=>n!==p.name)).slice(0,3);
+    if(others.length < 3) others = others.concat(shuffle((G.pool||[]).filter(n=>n!==p.name && !others.includes(n))).slice(0, 3-others.length));
+    const opts = shuffle([p.name].concat(others));
+    return {text: p.quote.trim(), opts, ans: opts.indexOf(p.name), by: p.id};
+  });
+  G.questions = shuffle(G.questions.concat(mine));
+  remember(G.code);
+  await db.collection(ROOMS).doc(G.code).update({total: G.questions.length});
+  askQuestion(0);
+}
 async function askQuestion(i){
   const q = G.questions[i]; if(!q) return finish();
   G.revealing = false; G.answers = {}; G.qStartMs = null;
@@ -431,10 +453,10 @@ async function askQuestion(i){
   G.ansUnsub = room.collection("answers").where("qi","==",i).onSnapshot(s=>{
     const a = {}; s.forEach(d=>{ const v = d.data(); a[v.uid] = v; }); G.answers = a;
     renderAnswered();
-    const ids = Object.keys(G.players);
+    const ids = Object.keys(G.players).filter(id=>id!==q.by);
     if(G.room && G.room.state==="question" && ids.length && ids.every(id=>a[id])) setTimeout(()=>reveal(), 700);
   });
-  await room.update({state:"question", qi:i, q:{text:q.text, opts:q.opts}, ans:null, counts:null,
+  await room.update({state:"question", qi:i, q:{text:q.text, opts:q.opts, by:q.by||null}, ans:null, counts:null,
     qStart: firebase.firestore.FieldValue.serverTimestamp()});
   tick();
 }
@@ -452,7 +474,8 @@ function tick(){
 }
 function renderAnswered(){
   if(!G.room || G.room.state!=="question") return;
-  $("qans").textContent = `${Object.keys(G.answers).filter(id=>G.players[id]).length} / ${Object.keys(G.players).length} պատասխանած`;
+  const by = G.room.q && G.room.q.by, ids = Object.keys(G.players).filter(id=>id!==by);
+  $("qans").textContent = `${ids.filter(id=>G.answers[id]).length} / ${ids.length} պատասխանած`;
 }
 function tally(n){
   let out = "";
@@ -470,6 +493,7 @@ function renderQuestion(revealed){
   $("q").classList.toggle("reveal", revealed);
   $("qn").textContent = `${r.qi+1} / ${r.total}`;
   $("qtext").textContent = q.text; fitQuote(q.text);
+  $("qfrom").style.visibility = q.by ? "visible" : "hidden";
   const counts = r.counts || [0,0,0,0];
   const okey = r.qi + ":" + revealed + ":" + counts.join(",");
   if($("opts").dataset.k !== okey){ $("opts").dataset.k = okey;
@@ -504,6 +528,7 @@ async function reveal(){
   const counts = [0,0,0,0];
   const batch = db.batch(), room = db.collection(ROOMS).doc(G.code);
   Object.values(G.players).forEach(p=>{
+    if(q.by && p.id===q.by){ batch.update(room.collection("players").doc(p.id), {last:{qi, own:true, ok:false, pts:0, c:-1}}); return; }
     const a = G.answers[p.id];
     let ok = false, pts = 0, c = -1;
     if(a && typeof a.c==="number"){
@@ -565,7 +590,7 @@ async function setupScreen(){
       if(d.exists && d.data().state!=="end"){
         $("resume").style.display = "flex";
         $("resumeTxt").textContent = `Game ${saved.code} is still running (${d.data().state}).`;
-        $("resumeBtn").onclick = ()=>{ G.questions = saved.questions; G.dur = saved.dur; attach(saved.code);
+        $("resumeBtn").onclick = ()=>{ G.questions = saved.questions; G.dur = saved.dur; G.pq = saved.pq; G.pool = saved.pool; attach(saved.code);
           if(d.data().state==="question") setTimeout(()=>askQuestion(d.data().qi), 400); };
         $("resumeDrop").onclick = ()=>{ try{ localStorage.removeItem(HOST_KEY); }catch(e){} $("resume").style.display="none"; };
       }
@@ -581,7 +606,7 @@ async function boot(){
     if(b.exists){ $("bank").value = b.data().text||""; $("decoys").value = b.data().decoys||""; }
   }catch(e){}
   refreshStats();
-  $("bank").oninput = queueSave; $("decoys").oninput = queueSave;
+  $("bank").oninput = queueSave; $("decoys").oninput = queueSave; $("pq").onchange = refreshStats;
   $("create").onclick = createRoom;
   setupScreen();
 }
